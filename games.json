@@ -22,21 +22,6 @@
    "img": "shots/english3d-g4.webp"
   },
   {
-   "id": "sentence-train",
-   "title": "문장 기차",
-   "line": "낱말 객차를 이어 기차를 출발시켜요",
-   "grades": [
-    4,
-    6
-   ],
-   "url": "https://emelmusekor.github.io/sentence-train/",
-   "img": "shots/sentence-train.webp",
-   "week": 3,
-   "short": "문장 기차",
-   "s1": "뜻 보고 · 듣고 문장 잇기",
-   "s2": "급행 열차 도전"
-  },
-  {
    "id": "word-catch",
    "title": "워드 캐치!",
    "line": "떨어지는 풍선 중 맞는 낱말을 받아요",
@@ -46,25 +31,22 @@
    ],
    "url": "https://emelmusekor.github.io/word-catch/",
    "img": "shots/word-catch.webp",
-   "week": 1,
    "short": "워드 캐치",
-   "s1": "듣고 잡기 · 뜻 보고 잡기",
-   "s2": "문장 잡기 · 철자 · 보스"
+   "day": 1
   },
   {
-   "id": "talk-diner",
-   "title": "톡톡 영어 식당",
-   "line": "손님 말에 알맞은 대답을 골라요",
+   "id": "word-run",
+   "title": "낱말 달리기",
+   "line": "달리며 맞는 낱말을 골라요",
    "grades": [
     4,
     6
    ],
-   "url": "https://emelmusekor.github.io/talk-diner/",
-   "img": "shots/talk-diner.webp",
-   "week": 4,
-   "short": "영어 식당",
-   "s1": "듣고 대답 고르기",
-   "s2": "손님 러시 · 귀로만 영업"
+   "url": "https://emelmusekor.github.io/word-run/",
+   "img": "shots/word-run.webp",
+   "soon": true,
+   "day": 2,
+   "short": "낱말 달리기"
   },
   {
    "id": "card-battle",
@@ -76,10 +58,76 @@
    ],
    "url": "https://emelmusekor.github.io/card-battle/",
    "img": "shots/card-battle.webp",
-   "week": 2,
    "short": "카드 배틀",
-   "s1": "낱말 짝 찾기",
-   "s2": "문장 짝 찾기 · 둘이 대결"
+   "day": 3
+  },
+  {
+   "id": "spell-maze",
+   "title": "스펠링 미로",
+   "line": "철자를 따라 미로를 빠져나가요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/spell-maze/",
+   "img": "shots/spell-maze.webp",
+   "soon": true,
+   "day": 4,
+   "short": "스펠링 미로"
+  },
+  {
+   "id": "sentence-train",
+   "title": "문장 기차",
+   "line": "낱말 객차를 이어 기차를 출발시켜요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/sentence-train/",
+   "img": "shots/sentence-train.webp",
+   "short": "문장 기차",
+   "day": 5
+  },
+  {
+   "id": "word-quest",
+   "title": "워드 퀘스트",
+   "line": "낱말 모험을 떠나요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/word-quest/",
+   "img": "shots/word-quest.webp",
+   "soon": true,
+   "day": 6,
+   "short": "워드 퀘스트"
+  },
+  {
+   "id": "talk-diner",
+   "title": "톡톡 영어 식당",
+   "line": "손님 말에 알맞은 대답을 골라요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/talk-diner/",
+   "img": "shots/talk-diner.webp",
+   "short": "영어 식당",
+   "day": 7
+  },
+  {
+   "id": "dice-trip",
+   "title": "주사위 영어 여행",
+   "line": "주사위를 굴려 영어 여행을 떠나요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/dice-trip/",
+   "img": "shots/dice-trip.webp",
+   "soon": true,
+   "day": 8,
+   "short": "주사위 여행"
   },
   {
    "id": "malbeot",
