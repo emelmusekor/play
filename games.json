@@ -63,14 +63,13 @@
   {
    "id": "spell-maze",
    "title": "스펠링 미로",
-   "line": "철자를 따라 미로를 빠져나가요",
+   "line": "미로에서 글자를 차례로 주워요",
    "grades": [
     4,
     6
    ],
    "url": "https://emelmusekor.github.io/spell-maze/",
    "img": "shots/spell-maze.webp",
-   "soon": true,
    "day": 4,
    "short": "스펠링 미로"
   },
