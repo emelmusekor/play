@@ -5,42 +5,65 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-:root{--ink:#26324d;--bg:#fff7e6;--p:#ff6b4a;--b:#3b82f6}
-body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg) radial-gradient(circle at 10% 0,#ffe3a8 0,transparent 35%),radial-gradient(circle at 95% 10%,#c9e4ff 0,transparent 30%);min-height:100vh;padding:20px 16px 40px}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font-family:Jua,sans-serif;font-size:clamp(34px,6vw,54px);color:var(--p);text-shadow:3px 3px 0 #fff;margin-bottom:14px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.bar button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 20px;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e6d5b0;cursor:pointer;transition:transform .15s}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#26324d;--bg:#fff7e6;--p:#ff6b4a;--b:#3b82f6;--sh:#e6d5b0}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg) radial-gradient(circle at 8% 0,#ffe3a8 0,transparent 35%),radial-gradient(circle at 95% 8%,#c9e4ff 0,transparent 30%);min-height:100vh;padding:14px 16px 28px;overflow-x:hidden;position:relative}
+body:before,body:after{content:"";position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:.5;animation:fl 9s ease-in-out infinite}
+body:before{width:150px;height:150px;left:-40px;bottom:12%;background:#ffd6c9}
+body:after{width:110px;height:110px;right:-30px;bottom:28%;background:#cfe7ff;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-22px)}}
+.wrap{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text-shadow:3px 3px 0 #fff;line-height:1.1}
+.bar{display:flex;gap:8px}
+.bar button{font:inherit;font-weight:700;font-size:19px;min-height:52px;min-width:92px;padding:0 22px;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--sh);cursor:pointer;touch-action:manipulation}
 .bar button:active{transform:translateY(3px);box-shadow:none}
-.bar.g button.on{background:var(--p);color:#fff;box-shadow:0 3px 0 #c9472a}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;background:#fff;border-radius:30px;padding:16px;box-shadow:0 7px 0 #e6d5b0;margin-top:6px}
-.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:#dde8f5}
-.hero .t{display:flex;flex-direction:column;justify-content:center;gap:10px}
-.hero em{font-style:normal;font-family:Jua;font-size:20px;color:var(--b)}
-.hero h2{font-family:Jua;font-size:clamp(30px,5vw,44px);line-height:1.15}
-.hero i{font-style:normal}footer{margin-top:30px;text-align:right}footer a{color:#8a7a55;font-size:13px}
-.hero p{font-size:19px;font-weight:700}.hero p span{display:inline-block;min-width:4.6em;color:var(--p)}
-.go{display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:6px;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:30px;text-decoration:none;box-shadow:0 5px 0 #c9472a}
-.go:active{transform:translateY(4px);box-shadow:none}
-.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 26px}
-.weeks button{font:inherit;font-weight:700;font-size:18px;min-height:56px;padding:6px 8px;border:3px solid #fff;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #e6d5b0;cursor:pointer}
-.weeks button.on{background:var(--b);color:#fff;box-shadow:0 4px 0 #2358b0}
-.weeks button.now{outline:3px dashed var(--p);outline-offset:2px}
-h3{font-family:Jua;font-size:26px;margin-bottom:10px}
-.always{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px;min-height:84px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 #e6d5b0;max-width:520px}
-.always img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
-.always b{font-family:Jua;font-size:24px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.weeks{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bar button.on{background:var(--p);color:#fff;box-shadow:0 4px 0 #c9472a}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;background:#fff;border-radius:30px;padding:16px;box-shadow:0 7px 0 var(--sh);animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.97);opacity:.4}}
+.pic{position:relative;display:block;border-radius:20px;overflow:hidden;background:#dde8f5;aspect-ratio:16/9;align-self:center}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pic:hover img{transform:scale(1.04)}
+.pic u{position:absolute;left:12px;bottom:12px;text-decoration:none;font-family:Jua;font-size:22px;color:#fff;background:var(--b);border-radius:999px;padding:2px 16px;box-shadow:0 3px 0 #2358b0}
+.hero .t{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.hero h2{font-family:Jua;font-size:clamp(32px,4.6vw,46px);line-height:1.1}
+.hero .ln{font-size:19px;font-weight:700;color:#55627f}
+.hero .st{display:flex;flex-direction:column;gap:6px}
+.hero .st span{font-size:16px;font-weight:700;background:#fff3d6;border-radius:12px;padding:6px 12px}
+.hero .st b{color:var(--p);margin-right:6px}.hero .st i{font-style:normal}
+.go{display:flex;align-items:center;justify-content:center;min-height:72px;margin-top:4px;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:34px;text-decoration:none;box-shadow:0 6px 0 #c9472a;animation:bump 1.8s ease-in-out infinite;touch-action:manipulation}
+@keyframes bump{50%{transform:scale(1.035)}}
+.go:active{transform:translateY(5px);box-shadow:none;animation:none}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px}
+.weeks button{position:relative;font:inherit;padding:0;border:4px solid #fff;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--sh);cursor:pointer;overflow:hidden;text-align:left;touch-action:manipulation;transition:transform .15s}
+.weeks button:active{transform:translateY(3px);box-shadow:none}
+.weeks img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.7) brightness(.97)}
+.weeks b{display:block;font-family:Jua;font-weight:400;font-size:21px;padding:6px 10px 8px;line-height:1.2}
+.weeks b i{font-style:normal;color:var(--b);margin-right:6px}
+.weeks button.on{border-color:var(--b);box-shadow:0 5px 0 #2358b0;transform:translateY(-3px)}
+.weeks button.on img{filter:none}
+.weeks button.now:after{content:"이번 주";position:absolute;right:8px;top:8px;font-family:Jua;font-size:16px;color:#fff;background:var(--p);border-radius:999px;padding:1px 10px}
+.weeks button.past:before{content:"✔";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#37c871;color:#fff;font-size:17px;line-height:28px;text-align:center}
+.alw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.alw h3{font-family:Jua;font-weight:400;font-size:24px}
+.always{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 20px 10px 10px;min-height:88px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 var(--sh);flex:1;max-width:520px;touch-action:manipulation}
+.always:active{transform:translateY(4px);box-shadow:none}
+.always img{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
+.always b{font-family:Jua;font-weight:400;font-size:26px}
+.adult{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#8a7a55}
+.adult a{color:#8a7a55}
+.adult .ad{display:inline-flex;align-items:center;gap:8px;text-decoration:none;opacity:.75}
+.adult .ad img{width:44px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:14px}.weeks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.bar{width:100%}.bar button{flex:1}.always{max-width:none}.hero .st{display:none}}
+@media(max-height:560px) and (min-width:821px){.hero .st{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
-<h1>이번 주 게임</h1>
+<div class="top"><h1>이번 주 게임</h1><div class="bar" id="g"></div></div>
 <div class="hero" id="hero"></div>
 <div class="weeks" id="weeks"></div>
-<h3>언제나 할 수 있어요</h3>
-<div class="bar g" id="g"></div>
-<a class="always" id="always"></a>
-<footer><a href="https://emelmusekor.github.io/">선생님</a></footer>
+<div class="alw"><h3>언제나</h3><a class="always" id="always"></a></div>
+<div class="adult"><a href="https://emelmusekor.github.io/">선생님</a><span id="adult"></span></div>
 </div>
 <script>
 const Q=new URLSearchParams(location.search),LS=window.localStorage;
@@ -55,17 +78,24 @@ function weekNow(){
 }
 const link=u=>/^https?:/.test(u)?u+(u.includes('?')?'&':'?')+'g='+grade:u;
 function render(){
- const wk=games.filter(g=>g.week).sort((a,b)=>a.week-b.week),g=wk.find(x=>x.week===cur)||wk[0];
- $('hero').innerHTML='<img alt=""><div class="t"><em></em><h2></h2><p><span>첫 번째 시간</span> <i></i></p><p><span>두 번째 시간</span> <i></i></p><a class="go">시작</a></div>';
- const h=$('hero');h.querySelector('img').src=g.img;h.querySelector('em').textContent=g.week+'주';h.querySelector('h2').textContent=g.title;
- const i=h.querySelectorAll('i');i[0].textContent=g.s1||'처음 해 봐요';i[1].textContent=g.s2||'다시 도전해요';
- const go=h.querySelector('.go');go.href=link(g.url);go.onclick=()=>set('last',g.id);
+ const wk=games.filter(g=>g.week&&!g.adult).sort((a,b)=>a.week-b.week),g=wk.find(x=>x.week===cur)||wk[0];
+ if(!g)return;
+ const h=$('hero'),u=link(g.url);
+ h.innerHTML='<a class="pic"><img alt=""><u></u></a><div class="t"><h2></h2><p class="ln"></p><div class="st"><span><b>1</b><i></i></span><span><b>2</b><i></i></span></div><a class="go">시작!</a></div>';
+ h.querySelector('img').src=g.img;h.querySelector('u').textContent=g.week+'주'+(g.week===now?' · 이번 주':'');
+ h.querySelector('h2').textContent=g.title;h.querySelector('.ln').textContent=g.line||'';
+ const i=h.querySelectorAll('.st i');i[0].textContent=g.s1||'처음 해 봐요';i[1].textContent=g.s2||'다시 도전해요';
+ h.querySelectorAll('.pic,.go').forEach(a=>{a.href=u;a.onclick=()=>set('last',g.id)});
  $('weeks').innerHTML='';
- wk.forEach(x=>{const b=document.createElement('button');b.textContent=x.week+'주 '+(x.short||x.title);b.className=(x.week===cur?'on ':'')+(x.week===now?'now':'');b.onclick=()=>{cur=x.week;render()};$('weeks').appendChild(b)});
+ wk.forEach(x=>{const b=document.createElement('button');b.innerHTML='<img alt=""><b><i></i><span></span></b>';
+  b.querySelector('img').src=x.img;b.querySelector('i').textContent=x.week+'주';b.querySelector('span').textContent=x.short||x.title;
+  b.className=(x.week===cur?'on ':'')+(x.week===now?'now ':'')+(x.week<now?'past':'');b.onclick=()=>{cur=x.week;render()};$('weeks').appendChild(b)});
  $('g').innerHTML='';
  [4,6].forEach(n=>{const b=document.createElement('button');b.textContent=n+'학년';if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
- const e=games.find(x=>!x.week&&x.grades.includes(grade)),a=$('always');
+ const e=games.find(x=>!x.week&&!x.adult&&x.grades.includes(grade)),a=$('always');
  if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt=""><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
+ const ad=games.find(x=>x.adult);
+ if(ad){$('adult').innerHTML='<a class="ad"><img alt=""><span></span></a>';const l=$('adult').firstChild;l.href=ad.url;l.querySelector('img').src=ad.img;l.querySelector('span').textContent='선생님·어른용 · '+ad.title}
 }
 fetch('games.json').then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';now=cur=weekNow();render()});
 </script></body></html>
