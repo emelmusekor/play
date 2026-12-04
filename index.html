@@ -14,52 +14,58 @@ h1{font-family:Jua,sans-serif;font-size:clamp(34px,6vw,54px);color:var(--p);text
 .bar button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 20px;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e6d5b0;cursor:pointer;transition:transform .15s}
 .bar button:active{transform:translateY(3px);box-shadow:none}
 .bar.g button.on{background:var(--p);color:#fff;box-shadow:0 3px 0 #c9472a}
-.bar.s button.on{background:var(--b);color:#fff;box-shadow:0 3px 0 #2358b0}
-.recent{display:none;margin:14px 0 6px;align-items:center;gap:10px;flex-wrap:wrap}
-.recent span{font-family:Jua;font-size:20px}
-.recent a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 18px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;box-shadow:0 3px 0 #e6d5b0}
-.recent img{width:56px;height:40px;object-fit:cover;border-radius:999px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
-.tile{display:block;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 #e6d5b0;transition:transform .18s;animation:pop .4s both}
-.tile:hover{transform:translateY(-5px) rotate(-1deg)}
-.tile:active{transform:scale(.97)}
-.tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#dde8f5}
-.tile div{padding:12px 16px 16px}
-.tile b{display:block;font-family:Jua;font-size:24px}
-.tile small{font-size:16px;color:#5b6784}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
-.none{display:none;font-family:Jua;font-size:24px;margin-top:30px}
-footer{margin-top:34px;text-align:right}footer a{color:#8a7a55;font-size:13px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;background:#fff;border-radius:30px;padding:16px;box-shadow:0 7px 0 #e6d5b0;margin-top:6px}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:#dde8f5}
+.hero .t{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hero em{font-style:normal;font-family:Jua;font-size:20px;color:var(--b)}
+.hero h2{font-family:Jua;font-size:clamp(30px,5vw,44px);line-height:1.15}
+.hero i{font-style:normal}footer{margin-top:30px;text-align:right}footer a{color:#8a7a55;font-size:13px}
+.hero p{font-size:19px;font-weight:700}.hero p span{display:inline-block;min-width:4.6em;color:var(--p)}
+.go{display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:6px;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:30px;text-decoration:none;box-shadow:0 5px 0 #c9472a}
+.go:active{transform:translateY(4px);box-shadow:none}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 26px}
+.weeks button{font:inherit;font-weight:700;font-size:18px;min-height:56px;padding:6px 8px;border:3px solid #fff;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #e6d5b0;cursor:pointer}
+.weeks button.on{background:var(--b);color:#fff;box-shadow:0 4px 0 #2358b0}
+.weeks button.now{outline:3px dashed var(--p);outline-offset:2px}
+h3{font-family:Jua;font-size:26px;margin-bottom:10px}
+.always{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px;min-height:84px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 #e6d5b0;max-width:520px}
+.always img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
+.always b{font-family:Jua;font-size:24px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.weeks{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
-<h1>게임 고르기</h1>
-<div class="bar g" id="g"></div><div class="bar s" id="s"></div>
-<div class="recent" id="r"><span>최근에 한 게임</span></div>
-<div class="grid" id="grid"></div><p class="none" id="none">게임이 없어요</p>
+<h1>이번 주 게임</h1>
+<div class="hero" id="hero"></div>
+<div class="weeks" id="weeks"></div>
+<h3>언제나 할 수 있어요</h3>
+<div class="bar g" id="g"></div>
+<a class="always" id="always"></a>
 <footer><a href="https://emelmusekor.github.io/">선생님</a></footer>
 </div>
 <script>
 const Q=new URLSearchParams(location.search),LS=window.localStorage;
 const get=k=>{try{return LS.getItem('play_'+k)}catch(e){return null}},set=(k,v)=>{try{LS.setItem('play_'+k,v)}catch(e){}};
-let grade=Q.get('g')||get('grade')||'all',subj=Q.get('s')||'all',games=[];
+let grade=[4,6].includes(+(Q.get('g')||get('grade')))?+(Q.get('g')||get('grade')):4,games=[],start='',cur=1,now=1;
 const $=id=>document.getElementById(id);
-function bar(el,items,cur,fn){el.innerHTML='';items.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(String(v)===String(cur))b.className='on';b.onclick=()=>fn(v);el.appendChild(b)})}
-function render(){
- const subs=[...new Set(games.map(g=>g.subject))];
- if(subj!=='all'&&!subs.includes(subj))subj='all';
- bar($('g'),[['all','전체'],...[3,4,5,6].map(n=>[n,n+'학년'])],grade,v=>{grade=v;set('grade',v);render()});
- bar($('s'),[['all','모든 교과'],...subs.map(x=>[x,x])],subj,v=>{subj=v;render()});
- const list=games.filter(g=>(grade==='all'||g.grades.includes(+grade))&&(subj==='all'||g.subject===subj));
- $('grid').innerHTML='';
- list.forEach((g,i)=>{const a=document.createElement('a');a.className='tile';a.href=g.url;a.style.animationDelay=i*40+'ms';
-  a.innerHTML='<img alt="" loading="lazy"><div><b></b><small></small></div>';
-  a.querySelector('img').src=g.img;a.querySelector('b').textContent=g.title;a.querySelector('small').textContent=g.line;
-  a.onclick=()=>set('last',g.id);$('grid').appendChild(a)});
- $('none').style.display=list.length?'none':'block';
- const last=games.find(g=>g.id===get('last')),r=$('r');
- r.querySelectorAll('a').forEach(x=>x.remove());
- if(last){r.style.display='flex';const a=document.createElement('a');a.href=last.url;a.innerHTML='<img alt=""><span></span>';a.querySelector('img').src=last.img;a.querySelector('span').style.cssText='font:700 17px inherit';a.querySelector('span').textContent=last.title;a.onclick=()=>set('last',last.id);r.appendChild(a)}
+function weekNow(){
+ const w=parseInt(Q.get('w'));if(w>=1&&w<=4)return w;
+ const m=/^(\d+)-(\d+)-(\d+)$/.exec(start);if(!m)return 1;
+ const t=new Date(),a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),b=Date.UTC(+m[1],m[2]-1,+m[3]);
+ return Math.min(4,Math.max(1,Math.floor((a-b)/6048e5)+1));
 }
-fetch('games.json').then(r=>r.json()).then(d=>{games=d;render()});
+const link=u=>/^https?:/.test(u)?u+(u.includes('?')?'&':'?')+'g='+grade:u;
+function render(){
+ const wk=games.filter(g=>g.week).sort((a,b)=>a.week-b.week),g=wk.find(x=>x.week===cur)||wk[0];
+ $('hero').innerHTML='<img alt=""><div class="t"><em></em><h2></h2><p><span>첫 번째 시간</span> <i></i></p><p><span>두 번째 시간</span> <i></i></p><a class="go">시작</a></div>';
+ const h=$('hero');h.querySelector('img').src=g.img;h.querySelector('em').textContent=g.week+'주';h.querySelector('h2').textContent=g.title;
+ const i=h.querySelectorAll('i');i[0].textContent='처음 해 봐요';i[1].textContent='다시 도전해요';
+ const go=h.querySelector('.go');go.href=link(g.url);go.onclick=()=>set('last',g.id);
+ $('weeks').innerHTML='';
+ wk.forEach(x=>{const b=document.createElement('button');b.textContent=x.week+'주 '+(x.short||x.title);b.className=(x.week===cur?'on ':'')+(x.week===now?'now':'');b.onclick=()=>{cur=x.week;render()};$('weeks').appendChild(b)});
+ $('g').innerHTML='';
+ [4,6].forEach(n=>{const b=document.createElement('button');b.textContent=n+'학년';if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
+ const e=games.find(x=>!x.week&&x.grades.includes(grade)),a=$('always');
+ if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt=""><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
+}
+fetch('games.json').then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';now=cur=weekNow();render()});
 </script></body></html>
