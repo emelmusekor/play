@@ -32,7 +32,9 @@
    "url": "https://emelmusekor.github.io/sentence-train/",
    "img": "shots/sentence-train.webp",
    "week": 3,
-   "short": "문장 기차"
+   "short": "문장 기차",
+   "s1": "뜻 보고 · 듣고 문장 잇기",
+   "s2": "급행 열차 도전"
   },
   {
    "id": "word-catch",
@@ -45,7 +47,9 @@
    "url": "https://emelmusekor.github.io/word-catch/",
    "img": "shots/word-catch.webp",
    "week": 1,
-   "short": "워드 캐치"
+   "short": "워드 캐치",
+   "s1": "듣고 잡기 · 뜻 보고 잡기",
+   "s2": "문장 잡기 · 철자 · 보스"
   },
   {
    "id": "talk-diner",
@@ -58,7 +62,9 @@
    "url": "https://emelmusekor.github.io/talk-diner/",
    "img": "shots/talk-diner.webp",
    "week": 4,
-   "short": "영어 식당"
+   "short": "영어 식당",
+   "s1": "듣고 대답 고르기",
+   "s2": "손님 러시 · 귀로만 영업"
   },
   {
    "id": "card-battle",
@@ -71,7 +77,9 @@
    "url": "https://emelmusekor.github.io/card-battle/",
    "img": "shots/card-battle.webp",
    "week": 2,
-   "short": "카드 배틀"
+   "short": "카드 배틀",
+   "s1": "낱말 짝 찾기",
+   "s2": "문장 짝 찾기 · 둘이 대결"
   }
  ]
 }

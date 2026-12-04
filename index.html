@@ -58,7 +58,7 @@ function render(){
  const wk=games.filter(g=>g.week).sort((a,b)=>a.week-b.week),g=wk.find(x=>x.week===cur)||wk[0];
  $('hero').innerHTML='<img alt=""><div class="t"><em></em><h2></h2><p><span>첫 번째 시간</span> <i></i></p><p><span>두 번째 시간</span> <i></i></p><a class="go">시작</a></div>';
  const h=$('hero');h.querySelector('img').src=g.img;h.querySelector('em').textContent=g.week+'주';h.querySelector('h2').textContent=g.title;
- const i=h.querySelectorAll('i');i[0].textContent='처음 해 봐요';i[1].textContent='다시 도전해요';
+ const i=h.querySelectorAll('i');i[0].textContent=g.s1||'처음 해 봐요';i[1].textContent=g.s2||'다시 도전해요';
  const go=h.querySelector('.go');go.href=link(g.url);go.onclick=()=>set('last',g.id);
  $('weeks').innerHTML='';
  wk.forEach(x=>{const b=document.createElement('button');b.textContent=x.week+'주 '+(x.short||x.title);b.className=(x.week===cur?'on ':'')+(x.week===now?'now':'');b.onclick=()=>{cur=x.week;render()};$('weeks').appendChild(b)});
