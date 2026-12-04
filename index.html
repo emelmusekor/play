@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게임 고르기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#26324d;--bg:#fff7e6;--p:#ff6b4a;--b:#3b82f6}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg) radial-gradient(circle at 10% 0,#ffe3a8 0,transparent 35%),radial-gradient(circle at 95% 10%,#c9e4ff 0,transparent 30%);min-height:100vh;padding:20px 16px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-family:Jua,sans-serif;font-size:clamp(34px,6vw,54px);color:var(--p);text-shadow:3px 3px 0 #fff;margin-bottom:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 20px;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #e6d5b0;cursor:pointer;transition:transform .15s}
+.bar button:active{transform:translateY(3px);box-shadow:none}
+.bar.g button.on{background:var(--p);color:#fff;box-shadow:0 3px 0 #c9472a}
+.bar.s button.on{background:var(--b);color:#fff;box-shadow:0 3px 0 #2358b0}
+.recent{display:none;margin:14px 0 6px;align-items:center;gap:10px;flex-wrap:wrap}
+.recent span{font-family:Jua;font-size:20px}
+.recent a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 18px 4px 4px;background:#fff;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;box-shadow:0 3px 0 #e6d5b0}
+.recent img{width:56px;height:40px;object-fit:cover;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
+.tile{display:block;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 #e6d5b0;transition:transform .18s;animation:pop .4s both}
+.tile:hover{transform:translateY(-5px) rotate(-1deg)}
+.tile:active{transform:scale(.97)}
+.tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#dde8f5}
+.tile div{padding:12px 16px 16px}
+.tile b{display:block;font-family:Jua;font-size:24px}
+.tile small{font-size:16px;color:#5b6784}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.none{display:none;font-family:Jua;font-size:24px;margin-top:30px}
+footer{margin-top:34px;text-align:right}footer a{color:#8a7a55;font-size:13px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<h1>게임 고르기</h1>
+<div class="bar g" id="g"></div><div class="bar s" id="s"></div>
+<div class="recent" id="r"><span>최근에 한 게임</span></div>
+<div class="grid" id="grid"></div><p class="none" id="none">게임이 없어요</p>
+<footer><a href="https://emelmusekor.github.io/">선생님</a></footer>
+</div>
+<script>
+const Q=new URLSearchParams(location.search),LS=window.localStorage;
+const get=k=>{try{return LS.getItem('play_'+k)}catch(e){return null}},set=(k,v)=>{try{LS.setItem('play_'+k,v)}catch(e){}};
+let grade=Q.get('g')||get('grade')||'all',subj=Q.get('s')||'all',games=[];
+const $=id=>document.getElementById(id);
+function bar(el,items,cur,fn){el.innerHTML='';items.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(String(v)===String(cur))b.className='on';b.onclick=()=>fn(v);el.appendChild(b)})}
+function render(){
+ const subs=[...new Set(games.map(g=>g.subject))];
+ if(subj!=='all'&&!subs.includes(subj))subj='all';
+ bar($('g'),[['all','전체'],...[3,4,5,6].map(n=>[n,n+'학년'])],grade,v=>{grade=v;set('grade',v);render()});
+ bar($('s'),[['all','모든 교과'],...subs.map(x=>[x,x])],subj,v=>{subj=v;render()});
+ const list=games.filter(g=>(grade==='all'||g.grades.includes(+grade))&&(subj==='all'||g.subject===subj));
+ $('grid').innerHTML='';
+ list.forEach((g,i)=>{const a=document.createElement('a');a.className='tile';a.href=g.url;a.style.animationDelay=i*40+'ms';
+  a.innerHTML='<img alt="" loading="lazy"><div><b></b><small></small></div>';
+  a.querySelector('img').src=g.img;a.querySelector('b').textContent=g.title;a.querySelector('small').textContent=g.line;
+  a.onclick=()=>set('last',g.id);$('grid').appendChild(a)});
+ $('none').style.display=list.length?'none':'block';
+ const last=games.find(g=>g.id===get('last')),r=$('r');
+ r.querySelectorAll('a').forEach(x=>x.remove());
+ if(last){r.style.display='flex';const a=document.createElement('a');a.href=last.url;a.innerHTML='<img alt=""><span></span>';a.querySelector('img').src=last.img;a.querySelector('span').style.cssText='font:700 17px inherit';a.querySelector('span').textContent=last.title;a.onclick=()=>set('last',last.id);r.appendChild(a)}
+}
+fetch('games.json').then(r=>r.json()).then(d=>{games=d;render()});
+</script></body></html>
