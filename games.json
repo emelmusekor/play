@@ -115,14 +115,13 @@
   {
    "id": "dice-trip",
    "title": "주사위 영어 여행",
-   "line": "주사위를 굴려 영어 여행을 떠나요",
+   "line": "주사위를 굴려 말판을 돌아요",
    "grades": [
     4,
     6
    ],
    "url": "https://emelmusekor.github.io/dice-trip/",
    "img": "shots/dice-trip.webp",
-   "soon": true,
    "day": 8,
    "short": "주사위 여행"
   },
