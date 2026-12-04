@@ -134,6 +134,34 @@
    "week": 4
   },
   {
+   "id": "word-fishing",
+   "title": "영어 낚시터",
+   "line": "낱말을 맞혀 물고기를 낚아요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/word-fishing/",
+   "img": "shots/word-fishing.webp",
+   "day": 9,
+   "short": "낚시터",
+   "week": 5
+  },
+  {
+   "id": "word-defense",
+   "title": "워드 디펜스",
+   "line": "낱말을 맞혀 마을을 지켜요",
+   "grades": [
+    4,
+    6
+   ],
+   "url": "https://emelmusekor.github.io/word-defense/",
+   "img": "shots/word-defense.webp",
+   "day": 10,
+   "short": "디펜스",
+   "week": 5
+  },
+  {
    "id": "malbeot",
    "title": "말벗",
    "line": "영어·일본어·중국어 7일 과정",
