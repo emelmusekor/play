@@ -32,7 +32,8 @@
    "url": "https://emelmusekor.github.io/word-catch/",
    "img": "shots/word-catch.webp",
    "short": "워드 캐치",
-   "day": 1
+   "day": 1,
+   "week": 1
   },
   {
    "id": "word-run",
@@ -45,7 +46,8 @@
    "url": "https://emelmusekor.github.io/word-run/",
    "img": "shots/word-run.webp",
    "day": 2,
-   "short": "낱말 달리기"
+   "short": "낱말 달리기",
+   "week": 1
   },
   {
    "id": "card-battle",
@@ -58,7 +60,8 @@
    "url": "https://emelmusekor.github.io/card-battle/",
    "img": "shots/card-battle.webp",
    "short": "카드 배틀",
-   "day": 3
+   "day": 3,
+   "week": 2
   },
   {
    "id": "spell-maze",
@@ -71,7 +74,8 @@
    "url": "https://emelmusekor.github.io/spell-maze/",
    "img": "shots/spell-maze.webp",
    "day": 4,
-   "short": "스펠링 미로"
+   "short": "스펠링 미로",
+   "week": 2
   },
   {
    "id": "sentence-train",
@@ -84,7 +88,8 @@
    "url": "https://emelmusekor.github.io/sentence-train/",
    "img": "shots/sentence-train.webp",
    "short": "문장 기차",
-   "day": 5
+   "day": 5,
+   "week": 3
   },
   {
    "id": "word-quest",
@@ -97,7 +102,8 @@
    "url": "https://emelmusekor.github.io/word-quest/",
    "img": "shots/word-quest.webp",
    "day": 6,
-   "short": "워드 퀘스트"
+   "short": "워드 퀘스트",
+   "week": 3
   },
   {
    "id": "talk-diner",
@@ -110,7 +116,8 @@
    "url": "https://emelmusekor.github.io/talk-diner/",
    "img": "shots/talk-diner.webp",
    "short": "영어 식당",
-   "day": 7
+   "day": 7,
+   "week": 4
   },
   {
    "id": "dice-trip",
@@ -123,7 +130,8 @@
    "url": "https://emelmusekor.github.io/dice-trip/",
    "img": "shots/dice-trip.webp",
    "day": 8,
-   "short": "주사위 여행"
+   "short": "주사위 여행",
+   "week": 4
   },
   {
    "id": "malbeot",
