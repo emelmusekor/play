@@ -62,7 +62,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 <div class="cards" id="cards"></div>
 <div class="rows" id="rows"></div>
 <div class="alw"><h3>언제나</h3><a class="always" id="always"></a></div>
-<div class="adult"><a href="https://emelmusekor.github.io/">선생님</a><span id="adult"></span></div>
+<div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a></span><span id="adult"></span></div>
 </div>
 <script>
 const Q=new URLSearchParams(location.search),LS=window.localStorage;
@@ -107,7 +107,7 @@ function render(){
    if(g.soon)a.querySelector('.im').innerHTML='<span class="ph">준비 중</span>';else{pic(a.querySelector('.im'),g,1);a.href=link(g.url);a.onclick=()=>set('last',g.id)}
    r.appendChild(a)});
   R.appendChild(r)});
- $('g').innerHTML='';
+ $('g').innerHTML='';$('mk').href='https://emelmusekor.github.io/english3d-l1/dashboard.html?g='+grade;
  [4,6].forEach(n=>{const b=document.createElement('button');b.textContent=n+'학년';if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
  const e=games.find(x=>!x.week&&!x.adult&&x.grades.includes(grade)),a=$('always');
  if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt=""><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
