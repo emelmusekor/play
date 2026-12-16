@@ -50,6 +50,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 .always:active{transform:translateY(4px);box-shadow:none}
 .always img{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
 .always b{font-family:Jua;font-weight:400;font-size:26px}
+.aix{margin-top:22px}.aix h3{font-family:Jua;font-weight:400;font-size:24px;margin-bottom:10px}.aix .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.aix .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aix .grid{grid-template-columns:1fr}}
 .adult{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#8a7a55}
 .adult a{color:#8a7a55}
 .adult .ad{display:inline-flex;align-items:center;gap:8px;text-decoration:none;opacity:.75}
@@ -62,6 +63,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 <div class="cards" id="cards"></div>
 <div class="rows" id="rows"></div>
 <div class="alw"><h3>언제나</h3><a class="always" id="always"></a></div>
+<div class="aix" id="aix"><h3>AI 체험</h3><div class="grid" id="aig"></div></div>
 <div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a></span><span id="adult"></span></div>
 </div>
 <script>
@@ -86,7 +88,7 @@ function weekNow(list,maxWeek){
 const link=u=>/^https?:/.test(u)?u+(u.includes('?')?'&':'?')+'g='+grade:u;
 function pic(box,g,cls){const m=document.createElement('img');m.alt='';m.src=g.img;m.onerror=()=>{m.remove();box.insertAdjacentHTML('afterbegin','<span class="ph">'+(cls?g.short||g.title:g.title)+'</span>')};box.prepend(m)}
 function render(){
- const all=games.filter(g=>g.week&&!g.adult),weeks=[...new Set(all.map(g=>g.week))].sort((a,b)=>a-b);
+ const all=games.filter(g=>g.week&&!g.adult&&!g.ai),weeks=[...new Set(all.map(g=>g.week))].sort((a,b)=>a-b);
  if(!all.length)return;
  $('ttl').textContent=now?'이번 주 게임':'골라서 해요';
  const C=$('cards');C.innerHTML='';
@@ -111,8 +113,10 @@ function render(){
  [4,6].forEach(n=>{const b=document.createElement('button');b.textContent=n+'학년';if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
  const e=games.find(x=>!x.week&&!x.adult&&x.grades.includes(grade)),a=$('always');
  if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt=""><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
+ const G=$('aig');G.innerHTML='';const ai=games.filter(x=>x.ai);$('aix').style.display=ai.length?'block':'none';
+ ai.forEach(g=>{const a=document.createElement('a');a.className='tile';a.href=g.url;a.innerHTML='<span class="im"></span><b></b>';a.querySelector('b').textContent=g.title;pic(a.querySelector('.im'),g,1);a.onclick=()=>set('last',g.id);G.appendChild(a)});
  const ad=games.find(x=>x.adult);
  if(ad){$('adult').innerHTML='<a class="ad"><img alt=""><span></span></a>';const l=$('adult').firstChild;l.href=ad.url;l.querySelector('img').src=ad.img;l.querySelector('span').textContent='선생님·어른용 · '+ad.title}
 }
-fetch('games.json').then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';const pl=games.filter(g=>g.week&&!g.adult).sort((a,b)=>a.day-b.day),mx=Math.max(0,...pl.map(g=>g.week));now=weekNow(pl,mx);render()});
+fetch('games.json').then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';const pl=games.filter(g=>g.week&&!g.adult&&!g.ai).sort((a,b)=>a.day-b.day),mx=Math.max(0,...pl.map(g=>g.week));now=weekNow(pl,mx);render()});
 </script></body></html>

@@ -169,6 +169,38 @@
    "url": "https://emelmusekor.github.io/malbeot/",
    "img": "shots/malbeot.webp",
    "adult": true
+  },
+  {
+   "id": "moai",
+   "title": "몸으로 만나는 AI",
+   "grades": [],
+   "url": "https://moai.bety.kr/",
+   "img": "shots/moai.webp",
+   "ai": true
+  },
+  {
+   "id": "aimingup",
+   "title": "에이밍업",
+   "grades": [],
+   "url": "https://aimingup.rewond.com/",
+   "img": "shots/aimingup.webp",
+   "ai": true
+  },
+  {
+   "id": "aideme",
+   "title": "에이드미",
+   "grades": [],
+   "url": "https://aideme.rewond.com/",
+   "img": "shots/aideme.webp",
+   "ai": true
+  },
+  {
+   "id": "neobank",
+   "title": "네오뱅크",
+   "grades": [],
+   "url": "https://neobank.rewond.com/",
+   "img": "shots/neobank.webp",
+   "ai": true
   }
  ]
 }
