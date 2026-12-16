@@ -173,7 +173,8 @@
    "week": 6,
    "day": 11,
    "url": "https://emelmusekor.github.io/word-blocks/",
-   "img": "shots/word-blocks.webp"
+   "img": "shots/word-blocks.webp",
+   "fresh": true
   },
   {
    "id": "spell-shooter",
@@ -187,7 +188,8 @@
    "week": 6,
    "day": 12,
    "url": "https://emelmusekor.github.io/spell-shooter/",
-   "img": "shots/spell-shooter.webp"
+   "img": "shots/spell-shooter.webp",
+   "fresh": true
   },
   {
    "id": "sentence-breakout",
@@ -201,7 +203,8 @@
    "week": 7,
    "day": 13,
    "url": "https://emelmusekor.github.io/sentence-breakout/",
-   "img": "shots/sentence-breakout.webp"
+   "img": "shots/sentence-breakout.webp",
+   "fresh": true
   },
   {
    "id": "word-pinball",
@@ -215,7 +218,8 @@
    "week": 7,
    "day": 14,
    "url": "https://emelmusekor.github.io/word-pinball/",
-   "img": "shots/word-pinball.webp"
+   "img": "shots/word-pinball.webp",
+   "fresh": true
   },
   {
    "id": "malbeot",

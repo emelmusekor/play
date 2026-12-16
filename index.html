@@ -30,6 +30,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 .card .ln{font-size:18px;font-weight:700;color:#55627f;padding:0 6px;min-height:2.6em}
 .go{display:flex;align-items:center;justify-content:center;min-height:64px;margin:2px 4px 0;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:32px;text-decoration:none;box-shadow:0 6px 0 #c9472a;touch-action:manipulation}
 .go:active{transform:translateY(5px);box-shadow:none}
+.frh{font-family:Jua;font-weight:400;font-size:28px;color:var(--p);margin:24px 0 10px}
 .rows{display:grid;gap:10px;margin:20px 0}
 .row{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:8px 10px;border-radius:22px;border:3px solid transparent}
 .row.now{background:#fff;border-color:var(--b);box-shadow:0 5px 0 #2358b0}
@@ -61,6 +62,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 </style></head><body><div class="wrap">
 <div class="top"><h1 id="ttl">이번 주 게임</h1><div class="bar" id="g"></div></div>
 <div class="cards" id="cards"></div>
+<div id="frw" style="display:none"><h3 class="frh">새 게임</h3><div class="cards" id="fresh"></div></div>
 <div class="rows" id="rows"></div>
 <div class="alw"><h3>언제나</h3><a class="always" id="always"></a></div>
 <div class="aix" id="aix"><h3>AI 체험</h3><div class="grid" id="aig"></div></div>
@@ -92,12 +94,14 @@ function render(){
  if(!all.length)return;
  $('ttl').textContent=now?'이번 주 게임':'골라서 해요';
  const C=$('cards');C.innerHTML='';
- all.filter(g=>g.week===now&&!g.soon).forEach(g=>{
+ const mk=(g,box)=>{
   const c=document.createElement('div');c.className='card';
   c.innerHTML='<a class="pic"></a><h2></h2><p class="ln"></p><a class="go">시작!</a>';
   pic(c.querySelector('.pic'),g);
   c.querySelector('h2').textContent=g.title;c.querySelector('.ln').textContent=g.line||'';
-  const u=link(g.url);c.querySelectorAll('.pic,.go').forEach(a=>{a.href=u;a.onclick=()=>set('last',g.id)});C.appendChild(c)});
+  const u=link(g.url);c.querySelectorAll('.pic,.go').forEach(a=>{a.href=u;a.onclick=()=>set('last',g.id)});box.appendChild(c)};
+ all.filter(g=>g.week===now&&!g.soon).forEach(g=>mk(g,C));
+ const F=$('fresh');F.innerHTML='';const fr=all.filter(g=>g.fresh&&!g.soon&&g.week!==now);fr.forEach(g=>mk(g,F));$('frw').style.display=fr.length?'block':'none';
  C.style.display=now?'grid':'none';
  const R=$('rows');R.innerHTML='';
  weeks.forEach(w=>{
