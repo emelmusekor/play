@@ -162,6 +162,62 @@
    "week": 5
   },
   {
+   "id": "word-blocks",
+   "title": "단어 블록",
+   "short": "단어 블록",
+   "line": "블록을 옮겨 영어 짝을 붙여 터뜨려요",
+   "grades": [
+    4,
+    6
+   ],
+   "week": 6,
+   "day": 11,
+   "url": "https://emelmusekor.github.io/word-blocks/",
+   "img": "shots/word-blocks.webp"
+  },
+  {
+   "id": "spell-shooter",
+   "title": "스펠링 슈터",
+   "short": "스펠링 슈터",
+   "line": "단어를 듣고 글자를 차례로 쏘아요",
+   "grades": [
+    4,
+    6
+   ],
+   "week": 6,
+   "day": 12,
+   "url": "https://emelmusekor.github.io/spell-shooter/",
+   "img": "shots/spell-shooter.webp"
+  },
+  {
+   "id": "sentence-breakout",
+   "title": "문장 벽돌깨기",
+   "short": "벽돌깨기",
+   "line": "공을 튕겨 문장 낱말 벽돌을 깨요",
+   "grades": [
+    4,
+    6
+   ],
+   "week": 7,
+   "day": 13,
+   "url": "https://emelmusekor.github.io/sentence-breakout/",
+   "img": "shots/sentence-breakout.webp"
+  },
+  {
+   "id": "word-pinball",
+   "title": "핀볼 퀴즈",
+   "short": "핀볼 퀴즈",
+   "line": "공을 정답 구멍에 넣어요",
+   "grades": [
+    4,
+    6
+   ],
+   "week": 7,
+   "day": 14,
+   "url": "https://emelmusekor.github.io/word-pinball/",
+   "img": "shots/word-pinball.webp"
+  },
+  {
    "id": "malbeot",
    "title": "말벗",
    "line": "영어·일본어·중국어 7일 과정",
