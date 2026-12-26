@@ -7,7 +7,7 @@
  --ropeh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M0 0h18v12H0z' fill='%23cf9f5d'/%3E%3Cpath d='M15-1C15 4 11 8 6 13M33-1C33 4 29 8 24 13M-3-1C-3 4-7 8-12 13' stroke='%238f6432' stroke-width='2.4' fill='none'/%3E%3Cpath d='M9-1C9 4 5 8 0 13M27-1C27 4 23 8 18 13' stroke='%23ecca90' stroke-width='2' fill='none'/%3E%3Cpath d='M0 .6h18M0 11.4h18' stroke='%237a4a1e' stroke-width='1.3'/%3E%3C/svg%3E");
  --rope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M0 0h12v18H0z' fill='%23cf9f5d'/%3E%3Cpath d='M-1 15C4 15 8 11 13 6M-1 33C4 33 8 29 13 24M-1-3C4-3 8-7 13-12' stroke='%238f6432' stroke-width='2.4' fill='none'/%3E%3Cpath d='M-1 9C4 9 8 5 13 0M-1 27C4 27 8 23 13 18' stroke='%23ecca90' stroke-width='2' fill='none'/%3E%3Cpath d='M.6 0v18M11.4 0v18' stroke='%237a4a1e' stroke-width='1.3'/%3E%3C/svg%3E")}
 html{font-size:min(calc(100vw/19.2),calc(100vh/10.8));height:100%}
-body{height:100%;overflow:hidden;font:400 .32rem/1.25 Jua,"Malgun Gothic",sans-serif;color:var(--ink);background:#bfe4ff;user-select:none;-webkit-user-select:none}
+body{height:100%;overflow:hidden;font:400 .32rem/1.25 Jua,"Malgun Gothic",sans-serif;color:var(--ink);background:#bfe4ff;word-break:keep-all;user-select:none;-webkit-user-select:none}
 button,input{font:inherit;color:inherit;border:0;background:none;border-radius:0}
 button{cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default}
@@ -85,7 +85,7 @@ body.dt #news i{width:.42rem;height:.28rem;margin:0 .08rem}
 #codes:empty{display:none}
 #codes button{background:var(--yel);font-size:.28rem;line-height:1;padding:.12rem .16rem .1rem;border-radius:.04rem;letter-spacing:.04em}
 #bOpen{grid-column:1/3;height:1.12rem;font-size:.62rem;margin-top:.12rem}
-#lgMsg{grid-column:1/3;font-size:.32rem;color:#b3211b;text-align:center}
+#lgMsg{grid-column:1/3;font-size:.32rem;color:#b3211b;text-align:center;text-wrap:balance}
 #lgMsg:empty{display:none}
 #clMsg{background:var(--cream);color:#b3211b;font-size:.36rem;line-height:1;padding:.16rem .3rem .13rem;margin-bottom:.2rem;border-radius:.05rem}
 #clMsg:empty,#login.form #clMsg{display:none}

@@ -38,11 +38,11 @@ const srv = () => Date.now() + S.off;
 const B = new Map(); // 번호 → 열기구
 
 // ─────────────────────────────────────────── 3. 연결
-const net = { ws: null, tok: '', pin: '', ok: false, want: false, tries: 0, seen: 0, timer: 0, slow: 0 };
+const net = { ws: null, tok: '', pin: '', ok: false, want: false, tries: 0, seen: 0, asked: 0, timer: 0, slow: 0 };
 function dial() {
   clearTimeout(net.timer); let ws;
   try { ws = net.ws = new WebSocket(WSURL + '?c=' + S.code); } catch (e) { return lost(); }
-  net.seen = Date.now();
+  net.seen = Date.now(); setTimeout(() => { if (ws.readyState === 0) try { ws.close(); } catch (e) {} }, 8000); // 대답 없이 매달리는 인터넷에서는 끊고 알린다
   ws.onopen = () => ws.send(JSON.stringify(net.tok ? { t: 'hi', role: 'h', tok: net.tok } : { t: 'hi', role: 'h', pin: net.pin }));
   ws.onmessage = e => { if (ws !== net.ws) return; net.seen = Date.now(); if (e.data === 'q') return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } take(m); };
   ws.onclose = () => { if (ws === net.ws) { net.ws = null; lost(); } };
@@ -53,11 +53,11 @@ function lost() { // 들어온 적이 있으면 저절로 다시 잇고, 처음�
   $('lost').classList.add('on'); clearTimeout(net.timer); net.timer = setTimeout(dial, Math.min(8000, 400 * 2 ** net.tries++));
 }
 function hangUp() { net.want = net.ok = false; clearTimeout(net.timer); clearTimeout(net.slow); const w = net.ws; net.ws = null; if (w) try { w.close(); } catch (e) {} $('lost').classList.remove('on'); }
-setInterval(() => {
-  const w = net.ws; if (!w || w.readyState !== 1) return;
-  if (Date.now() - net.seen > 45000) { net.ws = null; try { w.close(); } catch (e) {} return lost(); }
-  w.send('p');
-}, 20000);
+setInterval(() => { // 대결 중에는 4초 조용하면 불러 보고, 10초 조용하면 새로 잇는다
+  const w = net.ws; if (!w || !w.readyState) return; const hot = S.R && (S.R.ph === 'count' || S.R.ph === 'play'), q = Date.now() - net.seen;
+  if (w.readyState > 1 || q > (hot ? 10000 : 45000)) { net.ws = null; try { w.close(); } catch (e) {} return lost(); }
+  if (q > (hot ? 4000 : 18000) && Date.now() - net.asked > (hot ? 3000 : 18000)) { net.asked = Date.now(); w.send('p'); }
+}, 1000);
 addEventListener('online', () => { if (net.want && net.ok && !net.ws) { net.tries = 0; dial(); } });
 const send = o => { if (demo) demo.take(o); else if (net.ws && net.ws.readyState === 1) net.ws.send(JSON.stringify(o)); };
 function enterClass(code, cred) { hangUp(); S.code = code; net.tok = cred.tok || ''; net.pin = cred.pin || ''; net.want = true; net.tries = 0; net.slow = setTimeout(() => { if (!net.ok) { hangUp(); loginFail('서버가 대답하지 않아요. 다시 눌러 주세요.'); } }, 40000); dial(); }
