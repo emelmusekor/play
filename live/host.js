@@ -634,11 +634,11 @@ function awardCards(F) {
 
 /* 고르기 */
 const P = Object.assign({ g: '', u: { 4: 1, 6: 1 }, s: 240, gr: 4, auto: 0, gs: null, n: 5 }, LS.get('live_pick', {})); let games = null;
-function weekOf(start, max) { const m = /^(\d+)-(\d+)-(\d+)$/.exec(start || ''), t = new Date(); if (!m) return 1; const n = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(+m[1], m[2] - 1, +m[3])) / 864e5); return clamp(Math.floor(n / 7) + 1, 1, max); }
-const loadGames = () => fetch('../games.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { // 이번 주 게임을 앞에, 나머지는 나온 차례로
-  const l = d.games.filter(g => g.week && READY.includes(REPO[g.id])).map(g => ({ id: REPO[g.id], title: g.title, short: g.short || g.title, img: '../' + g.img, week: g.week, day: g.day })).sort((a, b) => a.day - b.day), now = weekOf(d.startDate, Math.max(1, ...d.games.map(g => g.week || 0)));
+function weekOf(start) { const m = /^(\d+)-(\d+)-(\d+)$/.exec(start || ''), t = new Date(); if (!m) return 0; const n = Math.floor((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(+m[1], m[2] - 1, +m[3])) / 864e5); return Math.floor(n / 7) + 1; }
+const loadGames = () => fetch('../games.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { // 이번 주(없으면 가장 가까운 주) 게임을 앞에, 나머지는 나온 차례로. '이번 주' 표시는 정말 이번 주일 때만
+  const l = d.games.filter(g => g.week && READY.includes(REPO[g.id])).map(g => ({ id: REPO[g.id], title: g.title, short: g.short || g.title, img: '../' + g.img, week: g.week, day: g.day })).sort((a, b) => a.day - b.day), now = weekOf(d.startDate);
   const near = l.map(g => g.week).sort((a, b) => Math.abs(a - now + .1) - Math.abs(b - now + .1))[0], big = l.filter(g => g.week === near), more = l.filter(g => g.week !== near); if (!l.length) throw 0;
-  if (more.length) big.forEach(g => { g.now = 1; }); games = [...big, ...more]; if (!P.gs) P.gs = big.map(g => g.id);
+  if (more.length && near === now) big.forEach(g => { g.now = 1; }); games = [...big, ...more]; if (!P.gs) P.gs = big.map(g => g.id);
 }).catch(() => { games = READY.map(id => ({ id, title: TITLE[id], short: TITLE[id] })); }).then(() => { const has = id => games.some(g => g.id === id); if (!has(P.g)) P.g = games[0].id; P.gs = (P.gs || []).filter(has); if (!P.gs.length) P.gs = [P.g]; if (S.view === 'pick') pickDraw(); });
 function pickDraw() {
   $('pkName').textContent = S.name; $('bToLobby').hidden = S.R.ph !== 'lobby'; if (!games) return; if (UNIT[S.grade]) P.gr = S.grade;
