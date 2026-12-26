@@ -37,13 +37,13 @@ body[data-scr=login] #login,body[data-scr=pick] #pick,body[data-scr=lobby] #lobb
 body[data-scr=login] #login>*,body[data-scr=pick] #pick>*,body[data-scr=lobby] #lobby button,body[data-scr=lobby] .cloth,body[data-scr=end] #end>*{pointer-events:auto}
 
 /* ── 비행선 */
-#ship{position:fixed;left:50%;top:.1rem;transform:translateX(-50%);transition:top .7s cubic-bezier(.3,.9,.3,1),transform .7s cubic-bezier(.3,.9,.3,1);z-index:3;pointer-events:none}
+#ship{position:fixed;left:50%;top:.1rem;transform:translateX(-50%);transition:top .7s cubic-bezier(.3,.9,.3,1),transform .7s cubic-bezier(.3,.9,.3,1),left .9s cubic-bezier(.4,0,.2,1);z-index:3;pointer-events:none}
 #shipArt{animation:bob 6s ease-in-out infinite}
 #shipArt svg{display:block;overflow:visible}
 #shipTx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.1;animation:bob 6s ease-in-out infinite}
 #shipTx b{font-weight:400;font-size:.66rem}
 #shipTx span{font-size:.38rem}
-body[data-scr=pick] #ship,body[data-scr=count] #ship{top:-3rem}
+body[data-scr=count] #ship{top:-5rem}
 @keyframes bob{50%{transform:translateY(.06rem)}}
 .clock{display:flex;font-size:1.32rem;line-height:1;letter-spacing:0}
 .clock i{font-style:normal;width:.62em;text-align:center}
@@ -89,46 +89,84 @@ body.dt #news i{width:.42rem;height:.28rem;margin:0 .08rem}
 #lgMsg:empty{display:none}
 #clMsg{background:var(--cream);color:#b3211b;font-size:.36rem;line-height:1;padding:.16rem .3rem .13rem;margin-bottom:.2rem;border-radius:.05rem}
 #clMsg:empty,#login.form #clMsg{display:none}
-#aMake{position:absolute;right:.5rem;bottom:.36rem;font-size:.28rem;color:var(--ink);text-underline-offset:.06rem;padding:.1rem}
+#lgMore{display:flex;flex-direction:column;align-items:center;gap:.12rem}
+#aMake:not(.sub){font-size:.32rem;line-height:1;color:var(--ink);text-decoration:underline;text-decoration-thickness:.02rem;text-underline-offset:.07rem;padding:.12rem .2rem}
+#aMake:disabled{opacity:.4}
+#fNew{display:none;width:7.4rem;padding:.4rem .5rem .38rem;grid-template-columns:1.6rem 1fr;gap:.2rem .1rem;align-items:center;margin-bottom:.34rem;transform-origin:50% 0;animation:turn .5s cubic-bezier(.2,1.2,.4,1)}
+#login.new #fNew{display:grid}
+#login.new #fOpen,#login.new #classes,#login.new #bOther,#login.new #clMsg{display:none}
+@keyframes turn{0%{transform:perspective(14rem) rotateX(-75deg);opacity:0}40%{opacity:1}}
+#fNew h2{font-weight:400;font-size:.56rem;line-height:1;padding-top:.05rem}
+#fNew label{font-size:.38rem}
+#fNew input{width:100%;height:.86rem;background:#fff;box-shadow:inset 0 0 0 .03rem rgba(29,43,87,.35);font-size:.52rem;padding:.06rem .2rem 0}
+#fNew input:focus{box-shadow:inset 0 0 0 .06rem var(--ink);outline:0}
+#fNew input::placeholder{color:rgba(29,43,87,.36)}
+#nPin{letter-spacing:.1em}#nPin::placeholder{letter-spacing:0}
+#nNote{grid-column:1/3;font-size:.34rem;line-height:1;text-align:center;white-space:nowrap;margin:.04rem 0 -.02rem}
+#bNew{grid-column:1/3;height:1.12rem;font-size:.62rem;margin-top:.1rem}
+#nMsg{grid-column:1/3;font-size:.32rem;color:#b3211b;text-align:center;text-wrap:balance}
+#nMsg:empty{display:none}
 .puff{display:inline-flex;gap:.12rem;align-items:center}
 .puff i{width:.3rem;height:.36rem;background:var(--cream);border-radius:50% 50% 46% 46%/56% 56% 44% 44%;animation:rise 1.1s ease-in-out infinite}
 .puff i:nth-child(2){animation-delay:.16s}.puff i:nth-child(3){animation-delay:.32s}
 @keyframes rise{0%,100%{transform:translateY(.08rem)}50%{transform:translateY(-.12rem)}}
 
-/* ── 고르기 */
-#pick header{position:absolute;left:.6rem;top:.3rem;display:flex;align-items:center;gap:.26rem;z-index:2}
-#pick h1{font-weight:400;font-size:.62rem;line-height:1}
-#pkRope{position:absolute;left:0;top:1.2rem;width:100%;height:.6rem;overflow:visible}
-#pkRope path{fill:none;stroke:var(--brown);stroke-width:13;vector-effect:non-scaling-stroke}
-#pkRope path:nth-child(2){stroke:#cf9f5d;stroke-width:9}
-#pkRope path:nth-child(3){stroke:#ecca90;stroke-width:4;stroke-dasharray:9 11}
-#pkGames{position:absolute;left:.7rem;top:1.68rem;width:11.5rem;bottom:.5rem;display:flex;flex-direction:column}
-#pkBig{display:grid;grid-template-columns:1fr 1fr;gap:.42rem;align-items:start}
-.gm{position:relative;display:flex;flex-direction:column;background:var(--cream);padding:.14rem .14rem 0;border-radius:.05rem;box-shadow:0 .05rem 0 #d8c39b,0 .12rem .22rem rgba(29,43,87,.2);text-align:center;transform-origin:50% -.4rem;transition:transform .3s cubic-bezier(.2,1.5,.4,1),background-color .15s}
-#pkBig .gm:nth-child(2){margin-top:.07rem}
-#pkBig .gm:before,#pkBig .gm:after{content:"";position:absolute;top:-.36rem;width:.22rem;height:.6rem;background:var(--peg);left:.6rem}
-#pkBig .gm:after{left:auto;right:.6rem}
-.gm img,.gm .no{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#bfe4ff}
-.gm b{font-weight:400;font-size:.5rem;line-height:1;padding:.2rem .05rem .17rem}
-.gm[aria-pressed=true]{background:var(--yel);box-shadow:0 .06rem 0 #c98f00,0 .18rem .3rem rgba(29,43,87,.26)}
-.gm:hover{transform:rotate(-.8deg)}
-#pkMore{display:grid;grid-template-columns:repeat(6,1fr);gap:.2rem;margin-top:.42rem}
-#pkMore .gm{padding:.07rem .07rem 0}
-#pkMore .gm b{font-size:.25rem;padding:.1rem 0 .08rem}
-#pkSheet{position:absolute!important;right:.7rem;top:1.72rem;width:6rem;padding:.26rem .28rem .28rem}
-#pkSheet:after{content:"";position:absolute;left:.7rem;right:.7rem;top:-.38rem;height:.6rem;background:var(--peg) 0 0/.22rem .6rem no-repeat,var(--peg) 100% 0/.22rem .6rem no-repeat}
-.seg{display:flex;gap:.1rem;position:relative}
+/* ── 고르기: 비행선은 왼쪽 하늘 가운데에 반 코드를 싣고, 오른쪽 밧줄에 선생님이 고르는 천을 맨다 */
+body[data-scr=pick] #ship{left:calc((100vw - 8.5rem)/2)}
+#shipTx .code{display:flex;align-items:center;gap:.24rem;line-height:1;margin:0 .3rem .02rem 0}
+#shipTx .code span{font-size:.42rem}
+#shipTx .code b{line-height:.94;letter-spacing:.02em}
+.way{display:flex;align-items:center;justify-content:center;gap:.18rem;font-size:.42rem;line-height:1;white-space:nowrap}
+.way i{font-style:normal;background:var(--yel);border-radius:.05rem;padding:.09rem .16rem .06rem}
+.sign{position:absolute!important;left:calc(50% + .16rem);top:calc(100% + .24rem);transform:translateX(-50%);display:flex;align-items:baseline;gap:.12rem;padding:.17rem .4rem .12rem;line-height:1;white-space:nowrap}
+.sign:before{inset:auto;left:50%;top:-.36rem;width:.84rem;height:.38rem;margin-left:-.42rem;border:0;border-radius:0;background:var(--rope) 0 0/.075rem auto repeat-y,var(--rope) 100% 0/.075rem auto repeat-y}
+#shipTx .sign b{font-size:1rem;line-height:1;display:inline-block}
+#shipTx .sign b:empty,#shipTx .sign span:empty{display:none}
+#shipTx .sign span{font-size:.42rem;line-height:1.2}
+#shipTx .sign.off{background-color:#e9e3d6;color:#6d7590}
+.sign b.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1.18)}100%{transform:none}}
+#pkLine{width:8.7rem}
+#pick header{position:absolute;left:.5rem;top:.3rem;height:.56rem;display:flex;align-items:center;gap:.2rem}
+#pick h1{font-weight:400;font-size:.54rem;line-height:1;margin-right:.08rem;white-space:nowrap}
+#pkSheet{position:absolute!important;left:.32rem;right:.3rem;top:1.12rem;bottom:2.06rem;padding:.28rem .3rem .3rem;display:flex;flex-direction:column;border-radius:.02rem .05rem .05rem .02rem}
+#pkSheet:after,#bMake:after{content:"";position:absolute;left:-.22rem;top:1rem;width:.36rem;height:.2rem;border-radius:.05rem;background:#ecca90;box-shadow:inset 0 0 0 .02rem var(--brown)}
+#bMake:after{top:50%;margin-top:-.1rem}
+#pkSheet>*{position:relative}
+.seg{display:flex;gap:.1rem}
 .seg:empty{display:none}
-.seg button{flex:1;font-size:.36rem;line-height:1;padding:.17rem 0 .14rem;border-radius:.04rem;box-shadow:inset 0 0 0 .025rem rgba(29,43,87,.3)}
+.seg button{flex:1;font-size:.36rem;line-height:1;padding:.17rem 0 .14rem;border-radius:.04rem;box-shadow:inset 0 0 0 .025rem rgba(29,43,87,.3);white-space:nowrap}
+.seg button:hover{background:rgba(255,198,41,.3)}
 .seg button[aria-pressed=true]{background:var(--yel);box-shadow:0 .04rem 0 #c98f00}
-#pkUnit{position:relative;margin:.14rem 0}
-#pkUnit button{display:flex;align-items:center;width:100%;height:.45rem;font-size:.27rem;line-height:1;text-align:left;border-radius:.04rem;padding:.03rem .1rem 0;white-space:nowrap}
-#pkUnit button:nth-child(n+2):not([aria-pressed=true]):not([aria-pressed=true]+button){box-shadow:0 -.015rem 0 rgba(29,43,87,.12)}
-#pkSheet.two #pkUnit button{height:.41rem}
-#pkUnit i{font-style:normal;font-size:.36rem;width:.56rem;flex:none;text-align:center;margin-right:.1rem}
-#pkUnit button:hover{background:rgba(255,198,41,.35)}
-#pkUnit button[aria-pressed=true]{background:var(--yel)}
-#bMake{position:absolute;right:.7rem;bottom:.42rem;width:6rem;height:1.3rem;font-size:.76rem}
+#pkBig{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.13rem .11rem;align-content:center;margin:.1rem 0}
+#pkBig[data-n="1"]{grid-template-columns:4.4rem;justify-content:center}
+#pkBig[data-n="2"]{grid-template-columns:1fr 1fr;gap:.2rem}
+#pkBig[data-n="3"],#pkBig[data-n="6"]{grid-template-columns:repeat(3,1fr)}
+#pkBig[data-n="4"]{grid-template-columns:repeat(2,2.5rem);justify-content:center;gap:.16rem .3rem}
+#pkBig[data-n="8"]{grid-template-columns:repeat(4,1fr)}
+.gm{position:relative;display:flex;flex-direction:column;background:#fff;padding:.06rem .06rem 0;border-radius:.04rem;box-shadow:0 .03rem 0 #d8c39b,0 0 0 .012rem rgba(29,43,87,.1);text-align:center;font-size:.232rem;transition:transform .25s cubic-bezier(.2,1.5,.4,1),background-color .15s}
+.gm img,.gm .no{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#bfe4ff}
+.gm b{font-weight:400;font-size:1em;line-height:1;padding:.42em 0 .34em;white-space:nowrap}
+#pkBig[data-n="1"] .gm,#pkBig[data-n="2"] .gm{font-size:.44rem}
+#pkBig[data-n="3"] .gm,#pkBig[data-n="4"] .gm,#pkBig[data-n="6"] .gm{font-size:.31rem}
+#pkBig[data-n="8"] .gm{font-size:.28rem}
+.gm[aria-pressed=true]{background:var(--yel);box-shadow:0 .045rem 0 #c98f00}
+.gm:hover{transform:translateY(-.03rem)}
+.gm em{position:absolute;right:.06rem;top:.06rem;font-style:normal;font-size:.19rem;line-height:1;background:var(--ink);color:var(--cream);padding:.06rem .09rem .045rem;border-radius:0 0 0 .05rem}
+.gm i{position:absolute;left:-.07rem;top:-.09rem;font-style:normal;width:.46rem;height:.46rem;border-radius:50%;background:#ecca90;box-shadow:inset 0 0 0 .032rem var(--brown),0 .03rem .05rem rgba(29,43,87,.3);font-size:.31rem;line-height:.5rem;text-align:center}
+#pkGrade{margin-bottom:.14rem}
+#pkGrade button{padding:.13rem 0 .1rem;font-size:.32rem}
+#pkUnit{display:grid;grid-template-columns:repeat(12,1fr);gap:.07rem}
+#pkUnit button{height:.56rem;font-size:.34rem;line-height:1;padding-top:.04rem;border-radius:.04rem;box-shadow:inset 0 0 0 .025rem rgba(29,43,87,.3)}
+#pkUnit button:hover{background:rgba(255,198,41,.3)}
+#pkUnit button[aria-pressed=true]{background:var(--yel);box-shadow:0 .04rem 0 #c98f00}
+#pkUnitTx{font-size:.34rem;line-height:1;height:.36rem;margin:.16rem 0 .16rem;white-space:nowrap;text-align:center}
+#pkRow{display:flex;gap:.34rem}
+#pkRow .seg{flex:1}
+#bMake{position:absolute;left:.32rem;right:.3rem;bottom:.42rem;height:1.36rem;font-size:.78rem;line-height:1;border-radius:.02rem .06rem .06rem .02rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.06rem 0 0}
+#bMake.two{font-size:.64rem}
+#bMake small{display:block;font-size:.36rem;line-height:1;word-spacing:0;margin-top:.1rem}
+#bMake small:empty{display:none}
 
 /* ── 밧줄에 다는 것(대기실, 하는 중) */
 .line{position:absolute;right:0;top:0;width:4.5rem;height:100%}
@@ -148,8 +186,14 @@ body.dt #news i{width:.42rem;height:.28rem;margin:0 .08rem}
 #bStart:hover{animation-play-state:paused}#bStart:active{animation:none}
 @keyframes ready{50%{transform:rotate(1.1deg) scale(1.025)}}
 #bStart:after{content:"";position:absolute;left:-.22rem;top:50%;width:.36rem;height:.2rem;margin-top:-.1rem;border-radius:.05rem;background:#ecca90;box-shadow:inset 0 0 0 .02rem var(--brown)}
-#bBack{position:absolute;right:.28rem;bottom:.36rem}
-#lbHint{position:absolute;left:0;right:4.5rem;top:6.4rem;text-align:center;font-size:.56rem;line-height:1.35;white-space:pre-line}
+#lbBtn{position:absolute;right:.28rem;bottom:.36rem;display:flex;gap:.14rem}
+body.auto #bStart{height:1.5rem;font-size:.86rem}
+#lbHint{position:absolute;left:0;right:4.5rem;top:6.4rem}
+#lbHint .way{font-size:.62rem}
+/* 자동: 왼쪽 위에 몇 번째 판인지 */
+#lap{position:fixed;left:.4rem;top:.3rem;font-size:.46rem;line-height:1;padding:.2rem .32rem .15rem;z-index:3;display:none}
+#lap:before{display:none}
+body.auto #lap{display:block}
 
 /* ── 1~5등 깃발 */
 #rank:before{bottom:auto;height:7.1rem}
@@ -193,6 +237,11 @@ body.dt #news i{width:.42rem;height:.28rem;margin:0 .08rem}
 #endBtn.on{opacity:1;transform:none}
 #endBtn:not(.on){visibility:hidden}
 #bAgain{width:4.9rem;height:1.5rem;font-size:.86rem}
+#bAgain.day{font-size:.66rem;width:4.2rem;height:1.26rem}
+#bAgain.next{height:1.9rem;display:flex;align-items:center;justify-content:space-between;padding:.1rem .34rem 0 .36rem;text-align:left;word-spacing:0}
+#bAgain.next small{display:block;font-size:.36rem;line-height:1;margin-bottom:.12rem}
+#bAgain.next b{display:block;font-weight:400;line-height:1;white-space:nowrap}
+#bAgain.next i{font-style:normal;font-size:1.02rem;line-height:1;min-width:1.1rem;text-align:right}
 #shipTx .sum{display:flex;align-items:baseline;gap:.22rem;line-height:1}
 #shipTx .sum b{font-size:.86rem}
 #shipTx em{font-style:normal;font-size:.34rem}

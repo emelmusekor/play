@@ -1,5 +1,6 @@
 /* 반 대결 — 학생 화면 공통 부품 (영어 게임 14개와 게임 고르기 화면이 같이 써요)
- * 선생님 화면(/play/live/)에서 대결을 열면 같은 반 코드로 참여한 학생 화면에 초대가 떠요. 반에 참여하지 않았거나 서버가 안 열리면 아무 일도 하지 않아요.
+ * 학생 모드: /play/live/ 에서 코드를 넣고 들어오면(sessionStorage live_in) 선생님이 고른 게임으로 저절로 넘어가고, 그 사이에는 대기실에서 기다려요.
+ * 혼자 하던 학생: 선생님 화면(/play/live/tv.html)에서 대결을 열면 같은 반 코드로 참여한 화면에 초대가 떠요. 반에 참여하지 않았거나 서버가 안 열리면 아무 일도 하지 않아요.
  *
  * 게임이 할 일
  *   window.LIVE_GAME = {
@@ -36,6 +37,12 @@
     var b = ls('english3d_class'), c = ls('english3d4_class'); return okP(b) ? b : okP(c) ? c : okP(a) ? a : null;
   }
 
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} return null; }
+  function follow() { var p = G.id !== 'hub' && prof(); return !!p && ss('live_in') === p.code + p.num; } // 학생 모드로 들어와 선생님을 따라다니는 중
+  function unfollow() { ss('live_in', null); }
+  function mark(p) { ss('live_in', p.code + p.num); ss('live_at', String(Date.now())); }
+  function stale() { return Date.now() - (+ss('live_at') || 0) > 1800000; } // 선생님 화면 없이 30분이 지나면 저절로 나가요
+
   // ---------------------------------------------------------------- 연결
   var ws = null, who = null, stop = '', tries = 0, retry = null, off = 0, gotOff = false;
   var R = null, mode = 'off', M = null, peers = [], rk = null, wb = 0, streak = 0, score = 0, no = 0, auto = /[?&]live=1\b/.test(QS), firstWb = true;
@@ -44,11 +51,11 @@
   function send(o) { if (ws && ws.readyState === 1) { try { ws.send(typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch (e) {} } return false; }
   function busy() { return mode === 'lobby' || mode === 'count' || mode === 'play' || mode === 'wait'; }
   function connect() {
-    clearTimeout(retry); if (ws || stop) return; who = prof(); if (!who) return;
+    clearTimeout(retry); if (ws || stop || go.on || (G.id === 'wait' && !follow())) return; who = prof(); if (!who) return;
     var w; try { w = new WebSocket(WSURL + '?c=' + encodeURIComponent(who.code)); } catch (e) { again(); return; }
     ws = w; gotOff = false; heard = Date.now();
     var to = setTimeout(function () { if (w.readyState === 0) { try { w.close(); } catch (e) {} } }, busy() ? 5000 : 12000);
-    w.onopen = function () { clearTimeout(to); send({ t: 'hi', role: 's', n: who.num, k: who.nick, g: G.id }); };
+    w.onopen = function () { clearTimeout(to); send({ t: 'hi', role: 's', n: who.num, k: who.nick, g: G.id, f: follow() ? 1 : 0 }); };
     w.onmessage = function (e) {
       heard = Date.now(); if (e.data === 'q') return; var m; try { m = JSON.parse(e.data); } catch (x) { return; }
       try { if (ON[m.t]) ON[m.t](m); } catch (x) { oops(x); }
@@ -84,6 +91,7 @@
     room: function (m) {
       var o = m.now - Date.now(); off = gotOff ? Math.max(off, o) : o; gotOff = true; tries = 0; net();
       var was = R; R = m; if (m.me && m['in']) { wb = m.me.wb; }
+      if (follow()) { if (m.h) ss('live_at', String(Date.now())); return along(m); }
       if (m['in'] && m.g === G.id) inside(m); else outside(m, was);
     },
     ps: function (m) { peers = m.l; call('peers', peers); lobbyCount(); },
@@ -106,11 +114,21 @@
     fin: function (m) { result(m); },
     bye: function (m) {
       stop = m.why; drop(); if (m.why === 'full' || m.why === 'bad') return;
-      var was = mode; leave(false); hideInvite();
-      if (m.why === 'dup') ask('다른 기기에서 이 번호로 들어왔어요', '여기서 할래요', function () { stop = ''; tries = 0; auto = was !== 'off'; connect(); }, '닫기');
-      else ask('선생님이 대기실에서 내보냈어요', '확인', null);
+      var was = mode, f = follow(); if (m.why === 'kick') unfollow(); leave(false); hideInvite();
+      if (m.why === 'dup') ask('다른 기기에서 이 번호로 들어왔어요', '여기서 할래요', function () { stop = ''; tries = 0; auto = was !== 'off' && !f; connect(); }, '닫기');
+      else ask('선생님이 대기실에서 내보냈어요', '확인', G.id === 'wait' ? function () { call('quit'); } : null);
     }
   };
+  function along(m) { // 학생 모드: 열린 게임으로 옮겨 가고, 아니면 대기실에서 기다려요
+    var open = m.ph === 'lobby' || m.ph === 'count' || m.ph === 'play';
+    if (open && m.g !== G.id && SITES[m.g]) { go(m); return; }
+    if (m.g === G.id && m.ph !== 'idle') { inside(m); return; }
+    if (mode === 'result' && m.ph !== 'idle') return; // 결과는 다음 판이 열릴 때까지 볼 수 있어요
+    if (mode === 'count' || mode === 'play') { call('end'); LIVE.on = false; bar(false); count(null); }
+    lobby(m);
+  }
+  function site() { return location.origin === 'null' || !/github\.io$/.test(location.hostname) ? 'https://emelmusekor.github.io' : ''; }
+  function go(m) { if (go.on) return; go.on = true; setTimeout(function () { go.on = false; }, 20000); drop(); clearTimeout(retry); location.replace(site() + '/' + SITES[m.g][0] + '/?g=' + m.gr + '&u=' + m.u); }
   function inside(m) {
     hideInvite(); auto = false;
     if (m.ph === 'lobby') { if (mode === 'count' || mode === 'play') { call('end'); LIVE.on = false; bar(false); count(null); } lobby(m); }
@@ -128,11 +146,12 @@
     if (auto && m.g === G.id) { auto = false; join(); return; }
     if (no === m.rn) mini(true); else invite(m);
   }
-  function join() { hideInvite(); no = 0; if (mode === 'off') call('quit'); send({ t: 'in' }); }
+  function join() { hideInvite(); no = 0; if (mode === 'off') call('quit'); if (who && G.id !== 'hub') enter(who); else send({ t: 'in' }); } // 한 번 들어오면 다음 게임도 선생님을 따라가요
+  function enter(p) { mark(p); drop(); clearTimeout(retry); retry = null; stop = ''; tries = 0; who = null; R = null; hide('ask'); lobby({ ph: 'load' }); connect(); }
   function leave(home) { // 대결에서 나와 혼자 하는 화면으로
     var w = mode; mode = 'off'; if (w === 'count' || w === 'play') call('end'); LIVE.on = false; M = null; bar(false); count(null); dry(); hide('lob'); hide('res'); hide('ask'); hide('wait'); if (home && w !== 'off') call('quit');
   }
-  function out() { if (R) no = R.rn; send({ t: 'out' }); leave(true); if (R && R.ph !== 'idle' && R.ph !== 'end') mini(true); }
+  function out() { if (follow() || G.id === 'wait') { unfollow(); send({ t: 'out' }); if (G.id === 'wait') { leave(true); return; } } if (R) no = R.rn; send({ t: 'out' }); leave(true); if (R && R.ph !== 'idle' && R.ph !== 'end') mini(true); }
 
   // ---------------------------------------------------------------- 한 판
   function begin(m) {
@@ -152,6 +171,13 @@
     time(M.t1 - t); if (M.t1 - t <= 0) finish();
   }
   setInterval(tick, 100);
+  var lock = null, asking = false; // 기다리거나 대결하는 동안 태블릿 화면이 저절로 꺼지지 않게 해요
+  setInterval(function () {
+    if (mode === 'lobby' && follow()) { if (ws && R && R.h) ss('live_at', String(Date.now())); else if (stale()) out(); }
+    var on = mode !== 'off' && !document.hidden; if (!navigator.wakeLock) return;
+    if (on && !lock && !asking) { asking = true; navigator.wakeLock.request('screen').then(function (l) { asking = false; lock = l; l.addEventListener('release', function () { if (lock === l) lock = null; }); }, function () { setTimeout(function () { asking = false; }, 60000); }); }
+    else if (!on && lock) { lock.release().catch(function () {}); lock = null; }
+  }, 2000);
   var done = null;
   function finish() {
     if (!M || mode === 'wait') return; mode = 'wait'; dry(); var r = call('end') || {}; LIVE.on = false; if (r.sc != null) score = r.sc; done = { sc: score, review: r.review || [] };
@@ -192,7 +218,7 @@
     // 대기실·결과: 하늘
     '.sky{pointer-events:auto;position:absolute;inset:0;overflow:hidden;background:linear-gradient(#8fd0ff,#e9f7ff 72%)}',
     '.sky>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}',
-    '.lt{position:absolute;left:0;right:0;top:0;padding:max(14px,2.4vh) 90px 0;text-align:center;pointer-events:none}',
+    '.lt{position:absolute;left:0;right:0;top:0;padding:max(14px,2.4vh) 90px 0;text-align:center;word-break:keep-all;text-wrap:balance;pointer-events:none}',
     '.lt h2{font-size:clamp(24px,4.2vw,40px);line-height:1.15;word-break:keep-all;text-wrap:balance}.lt p{font-size:clamp(17px,2.4vw,24px);margin-top:4px;color:#2c4379}',
     '.lb{position:absolute;left:0;right:0;bottom:max(12px,2vh);text-align:center;pointer-events:none;font-size:clamp(16px,2.2vw,22px);color:#fff;text-shadow:0 2px 0 rgba(20,70,40,.55)}',
     '.x{position:absolute;top:max(10px,1.6vh);right:12px;background:rgba(255,253,244,.92);border:3px solid #1d2b57;border-radius:12px;font-size:18px;padding:8px 14px 7px}',
@@ -247,7 +273,7 @@
       var mine = m.g === G.id, near = mine || G.id === 'hub', w = h('div', 'inv'), c = canvas(120, 176), s = h('div', 'sign'), live = m.ph === 'play';
       if (B) B.draw(c.getContext('2d'), 60, 56, 46, B.style(who.num), { t: 0.6, sway: 0, flame: 0.9 });
       add(s, h('b', '', near ? (live ? '반 대결을 하고 있어요' : '반 대결이 열렸어요') : (live ? '다른 게임에서 대결 중이에요' : '다른 게임에서 대결이 열렸어요')), h('span', '', title(m) + ' ' + m.u + '단원'));
-      s.appendChild(button('go', near ? '들어가기' : '그 게임으로 가기', function () { if (mine) join(); else location.href = (location.origin === 'null' || !/github\.io$/.test(location.hostname) ? 'https://emelmusekor.github.io' : '') + '/' + SITES[m.g][0] + '/?live=1'; }));
+      s.appendChild(button('go', near ? '들어가기' : '그 게임으로 가기', function () { if (mine) join(); else { mark(who); go(m); } }));
       s.appendChild(button('sub', '나중에', function () { no = m.rn; hideInvite(); mini(true); }));
       add(w, c, s); put('inv', w); w._rn = m.rn; w._ph = m.ph; snd('invite'); void w.offsetWidth; requestAnimationFrame(function () { w.classList.add('on'); }); setTimeout(function () { w.classList.add('on'); }, 60);
     });
@@ -259,13 +285,18 @@
 
   // 대기실
   function lobby(m) {
-    if (mode === 'lobby' && E.lob) { E.lob._txt(m); return; }
+    lobby.m = m; if (mode === 'lobby' && E.lob) { E.lob._txt(m); return; }
     hide('res'); hide('wait'); dry(); mode = 'lobby'; M = null; if (G.id === 'hub') return;
     loadLook().then(function () {
       if (mode !== 'lobby' || E.lob) return;
       var w = h('div', 'sky'), c = h('canvas'), t = h('div', 'lt'), h2 = h('h2'), p = h('p'), b = h('div', 'lb'); w.setAttribute('role', 'dialog');
-      w._txt = function (x) { h2.textContent = title(x) + ' ' + x.u + '단원'; p.textContent = x.ph === 'end' ? '다음 판을 기다려요' : '선생님이 시작하면 바로 출발해요'; }; w._txt(m);
-      add(t, h2, p); add(w, c, t, b, button('x', '나가기', out)); put('lob', w); E.lob._cnt = b; lobbyCount(); meadow(w, c);
+      w._txt = function (x) { w._m = x; say(); };
+      function say() { // 남은 시간이 있으면 1초마다 고쳐 써요
+        var x = w._m; if (x.ph === 'load') { h2.textContent = (SITES[G.id] || ['', '들어가는 중'])[1]; p.textContent = SITES[G.id] ? '여는 중이에요' : ''; return; } var l = x.w0 ? Math.max(0, Math.ceil((x.w0 - now()) / 1000)) : 0, idle = x.ph === 'idle' || x.ph === 'end' && x.g !== G.id, a = idle ? (x.h ? '곧 시작해요' : '선생님을 기다려요') : title(x) + ' ' + x.u + '단원', c2 = idle ? (x.h ? '선생님이 게임을 고르고 있어요' : '선생님 화면의 코드가 ' + who.code + '인지 봐요') : x.ph === 'end' ? '다음 판을 기다려요' : l ? l + '초 뒤에 출발해요' : x.w0 ? '곧 출발해요' : '선생님이 시작하면 바로 출발해요';
+        if (h2.textContent !== a) h2.textContent = a; if (p.textContent !== c2) p.textContent = c2;
+      }
+      w._txt(lobby.m); var sayT = setInterval(say, 250);
+      add(t, h2, p); add(w, c, t, b, button('x', '나가기', out)); put('lob', w); E.lob._cnt = b; lobbyCount(); meadow(w, c); var ms = w._stop; w._stop = function () { clearInterval(sayT); ms(); };
     });
   }
   function lobbyCount() { font(peers.map(function (p) { return p[1]; }).join('')); if (E.lob && E.lob._cnt) E.lob._cnt.textContent = peers.length > 1 ? peers.length + '명 모였어요. 화면을 누르면 내 열기구가 뛰어요' : '화면을 누르면 내 열기구가 뛰어요'; }
@@ -274,15 +305,25 @@
     w._stop = function () { live = false; };
     c.addEventListener('pointerdown', function (e) { e.preventDefault(); vy = -520; fl = 0.6; snd('tap'); var t = Date.now(); if (t - tapAt > 220) { tapAt = t; send({ t: 'tap' }); } });
     function hill(W, H, y, a, col, ph) { x.beginPath(); x.moveTo(0, H); for (var i = 0; i <= 24; i++) x.lineTo(W * i / 24, y + Math.sin(i / 24 * Math.PI * 2 * a + ph) * H * 0.03); x.lineTo(W, H); x.closePath(); x.fillStyle = col; x.fill(); }
+    var ord = [], pos = {}, seat = {}, first = true; // 친구 자리: 온 차례대로 앉고, 새 친구는 아래에서 떠올라요
+    function seats(W, H, n, R0) { // 내 열기구를 비켜, 이름까지 모두 보이는 가장 큰 크기를 찾아요
+      var top = H * 0.17, low = H * 0.93, mt = low - R0 * 3.95, r = Math.min(R0 * 0.72, 62), all = [], row, k;
+      for (; r > 10; r -= 1) {
+        var cw = Math.max(r * 2.7, 46), ch = r * 3.55 + Math.max(14, r * 0.5) + 6, per = Math.max(1, Math.floor((W - 8) / cw)), rows = Math.max(1, Math.floor((low - top) / ch)); all = [];
+        for (row = 0; row < rows; row++) for (k = 0; k < per; k++) { var px = W / 2 + (k - (per - 1) / 2) * cw, y = top + row * ch; if (y + ch > mt && Math.abs(px - W / 2) < R0 * 1.12 + cw / 2) continue; all.push([px, y + r * 1.05 + (k % 2) * r * 0.2]); }
+        if (all.length >= n) break;
+      }
+      all.sort(function (a, b) { return Math.hypot(a[0] - W / 2, (a[1] - mt) * 1.3) - Math.hypot(b[0] - W / 2, (b[1] - mt) * 1.3); }); all = all.slice(0, n); all.r = Math.max(r, 11); return all;
+    }
     function frame(ts) {
       if (!live) return; requestAnimationFrame(frame); if (ts - last < 30) return; var dt = Math.min(0.06, (ts - last) / 1000 || 0.03), t = ts / 1000; last = ts;
       var d = Math.min(1.5, window.devicePixelRatio || 1), W = w.clientWidth, H = w.clientHeight; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
       hill(W, H, H * 0.68, 1, '#a9e09a', 0.4); hill(W, H, H * 0.78, 1.5, '#7fcb76', 2); hill(W, H, H * 0.9, 1, '#4ea85a', 4);
       if (!B) return; var me = who ? who.num : 0, o = peers.filter(function (p) { return p[0] !== me; }), n = o.length;
-      var R0 = Math.min(H * 0.125, W * 0.13, 96), top = H * 0.17, room = H * 0.93 - R0 * 3.6 - top, r = Math.min(R0 * 0.7, 60), per = 1, rows = 1, i; // 이름까지 모두 보이는 가장 큰 크기를 찾아요
-      for (; r > 12; r -= 1) { per = Math.max(1, Math.floor((W - r * 0.6) / Math.max(r * 2.7, 44))); rows = Math.ceil(n / per); if (rows * r * 3.75 <= room) break; }
-      var gap = rows ? Math.min(room / rows, r * 4.3) : 0;
-      for (i = 0; i < n; i++) { var row = Math.floor(i / per), inRow = Math.min(per, n - row * per), k = i - row * per, px = W / 2 + (k - (inRow - 1) / 2) * Math.min(r * 3.3, W / inRow), base = top + r * 1.1 + row * gap + (k % 2) * Math.min(r * 0.3, gap - r * 3.7 > 0 ? gap - r * 3.7 : 0); B.draw(x, px, base + (calm ? 0 : Math.sin(t * 1.3 + o[i][0]) * r * 0.06), r, B.style(o[i][0]), { t: calm ? 0 : t, name: o[i][1], fs: Math.max(12, r * 0.5) }); }
+      var R0 = Math.min(H * 0.125, W * 0.13, 96), i, q, P; ord = ord.filter(function (v) { for (var j = 0; j < n; j++) if (o[j][0] === v) return true; delete pos[v]; return false; }); for (i = 0; i < n; i++) if (ord.indexOf(o[i][0]) < 0) ord.push(o[i][0]);
+      if (seat.k !== W + ',' + H + ',' + n) { seat = seats(W, H, n, R0); seat.k = W + ',' + H + ',' + n; }
+      for (i = 0; i < n; i++) { q = seat[ord.indexOf(o[i][0])]; if (!q) continue; P = pos[o[i][0]]; if (!P || calm) P = pos[o[i][0]] = { x: q[0], y: calm || first ? q[1] : H + seat.r * 1.2, r: seat.r }; var e = 1 - Math.exp(-dt * 4.5); P.x += (q[0] - P.x) * e; P.y += (q[1] - P.y) * e; P.r += (seat.r - P.r) * e; B.draw(x, P.x, P.y + (calm ? 0 : Math.sin(t * 1.3 + o[i][0]) * P.r * 0.06), P.r, B.style(o[i][0]), { t: calm ? 0 : t, name: o[i][1], fs: Math.max(12, P.r * 0.46) }); }
+      if (n) first = false;
       vy += 1500 * dt; y0 = Math.min(0, y0 + vy * dt); if (y0 === 0 && vy > 0) vy = 0; fl = Math.max(0, fl - dt);
       B.draw(x, W / 2, H * 0.93 - R0 * 2.75 + y0 * R0 / 96 * 0.9, R0, B.style(me), { t: calm ? 0 : t, name: who ? who.nick : '', me: 1, flame: fl > 0 ? 1 : 0, squash: y0 === 0 && vy === 0 ? 0 : vy / 2600, fs: Math.max(18, R0 * 0.34) });
     }
@@ -371,8 +412,11 @@
     claim: function (id, txt) { if (LIVE.on && mode === 'play') send({ t: 'claim', id: String(id), txt: txt || '' }); }, // 반에 하나뿐인 것을 먼저 잡기. 결과는 LIVE_GAME.claim(id, {n, k, mine})
     left: function () { return M ? Math.max(0, M.t1 - now()) : 0; },
     peers: function () { return peers; }, me: function () { return who ? { n: who.num, k: who.nick } : null; }, rank: function () { return rk; },
-    toast: toast, get mode() { return mode; }
+    toast: toast, prof: prof, enter: enter, // 대기 화면에서 '들어가기'
+    get mode() { return mode; }
   };
-  function boot() { ui(); if (window.CL && CL.ready) { try { CL.ready(function () { setTimeout(check, 0); }); } catch (e) {} } setTimeout(connect, 150 + Math.random() * 500); setInterval(check, 3000); }
+  function boot() {
+    ui(); if (G.id === 'hub' || stale()) unfollow(); else if (follow()) lobby({ ph: 'load' }); // 학생 모드로 옮겨 왔으면 게임 첫 화면 대신 대기실부터
+    if (window.CL && CL.ready) { try { CL.ready(function () { setTimeout(check, 0); }); } catch (e) {} } setTimeout(connect, 150 + Math.random() * 500); setInterval(check, 3000); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

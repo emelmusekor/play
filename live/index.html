@@ -1,82 +1,212 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<script>/* 파일 하나를 못 받으면 한 번만 스스로 다시 연다 */addEventListener('error',function(e){var t=e.target,k='re:'+location.pathname;if(!t||!(t.tagName==='SCRIPT'||(t.rel==='stylesheet'&&t.href.indexOf(location.origin)===0))||performance.now()>2e4)return;try{if(Date.now()-(+sessionStorage.getItem(k)||0)<6e5)return;sessionStorage.setItem(k,Date.now());setTimeout(function(){location.reload()},900)}catch(_){}},true)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>영어 게임 반 대결</title>
-<meta name="description" content="교실 TV에 띄우는 영어 게임 반 대결 선생님 화면">
+<meta name="description" content="반 모두가 같은 영어 게임을 동시에 하는 대결. 학생은 코드를 넣고 들어가고, 선생님은 TV에 띄워요.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 11 5 11 10 0 6-5 9-7 12h-8c-2-3-7-6-7-12C5 7 9 2 16 2z' fill='%23ef3e36'/%3E%3Cpath d='M16 2c3 0 4 5 4 10 0 6-1 9-2 12h-4c-1-3-2-6-2-12 0-5 1-10 4-10z' fill='%23ffc629'/%3E%3Cpath d='M12 26h8l-1 4h-6z' fill='%23b9793c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="host.css?v=2">
-</head><body>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1d2b57;--cream:#fff8ea;--edge:#d8c39b;--red:#ef3e36;--redd:#a9221c;--yel:#ffc629;
+ --fold:linear-gradient(90deg,rgba(29,43,87,.07),rgba(29,43,87,0) 9%,rgba(29,43,87,.035) 27%,rgba(255,255,255,.25) 44%,rgba(29,43,87,.045) 66%,rgba(29,43,87,0) 84%,rgba(29,43,87,.08))}
+html,body{height:100%}
+body{font:400 20px/1.25 Jua,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:linear-gradient(#8fd0ff,#e9f7ff 72%) fixed;overflow:hidden;word-break:keep-all;user-select:none;-webkit-user-select:none}
+button,input,a{font:inherit;color:inherit;border:0;background:none;border-radius:0;text-decoration:none;touch-action:manipulation}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus{outline:0}
+:focus-visible{outline:4px solid #1f6fe5;outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.v{position:fixed;inset:0;visibility:hidden}
+body[data-v=door] #door,body[data-v=tick] #tick{visibility:visible}
+.cloth{position:relative;background:var(--fold) var(--cream);border-radius:6px;box-shadow:0 6px 0 var(--edge),0 14px 26px rgba(29,43,87,.2)}
+.cloth:before,.go:before{content:"";position:absolute;inset:8px;border:2px dashed rgba(29,43,87,.24);border-radius:3px;pointer-events:none}
+.go{position:relative;background:linear-gradient(90deg,rgba(80,0,0,.1),rgba(80,0,0,0) 12%,rgba(80,0,0,.05) 38%,rgba(255,255,255,.07) 52%,rgba(80,0,0,.06) 74%,rgba(80,0,0,.12)) var(--red);color:var(--cream);border-radius:6px;box-shadow:0 7px 0 var(--redd)}
+.go:before{border-color:rgba(255,248,234,.5)}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--redd)}
+.go:disabled{background-color:#b9b2a6;box-shadow:0 7px 0 #8f897d;cursor:default}
+.lnk{position:absolute;left:14px;top:12px;background:rgba(255,248,234,.92);font-size:18px;line-height:1;padding:13px 16px 11px;border-radius:5px;box-shadow:0 3px 0 var(--edge);z-index:3}
+
+/* 두 문 */
+#door{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4vw 11vh}
+#door h1{position:absolute;left:0;right:0;top:max(4vh,16px);text-align:center;font-weight:400;font-size:clamp(28px,min(5.4vw,8vh),70px);line-height:1.1;letter-spacing:-.01em}
+.two{display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,7vw,130px);width:100%}
+.sign{display:block;width:clamp(150px,31vw,430px);text-align:center;padding:clamp(18px,3.4vh,40px) 10px clamp(16px,3vh,34px);cursor:pointer}
+.sign b{display:block;font-weight:400;font-size:clamp(38px,min(7vw,11vh),96px);line-height:1}
+.sign span{display:block;font-size:clamp(17px,min(2.3vw,3.4vh),30px);line-height:1.25;margin-top:.5em}
+.sign.up{transition:transform .5s cubic-bezier(.5,0,.8,.4);transform:translateY(-120vh)!important}
+
+/* 코드 넣기 */
+#tick{--c:clamp(38px,min(5.6vw,9vh),70px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:3.4vw;align-items:end;padding:0 4vw 5vh;max-width:1240px;margin:0 auto}
+#paper{padding:clamp(18px,3.4vh,34px) clamp(16px,2.6vw,36px) clamp(16px,2.8vh,28px);display:grid;grid-template-columns:auto 1fr;gap:clamp(8px,1.7vh,18px) clamp(12px,1.6vw,24px);align-items:center}
+#paper label,#paper .lb{font-size:clamp(20px,min(2.4vw,3.8vh),30px);line-height:1}
+.cells{display:flex;gap:clamp(5px,.7vw,10px);width:fit-content;border-radius:8px}
+.cells i{font-style:normal;width:var(--c);height:calc(var(--c)*1.16);background:#fff;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(29,43,87,.3);display:flex;align-items:center;justify-content:center;font-size:calc(var(--c)*.78);line-height:1;padding-top:.06em}
+.cells.one i:last-child{display:none}
+.cells.on i.cur{box-shadow:inset 0 0 0 5px var(--red);animation:cur 1s steps(2,jump-none) infinite}
+@keyframes cur{50%{background:#ffe9e3}}
+.cells i.pop{animation:pop .22s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.14)}}
+#iNick{width:100%;min-width:0;height:calc(var(--c)*1.16);background:#fff;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(29,43,87,.3);font-size:calc(var(--c)*.6);padding:.08em .4em 0;user-select:text;-webkit-user-select:text}
+#iNick.on,#iNick:focus{box-shadow:inset 0 0 0 5px var(--red);outline:0}
+#iNick:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+#say{grid-column:1/3;min-height:1.3em;font-size:clamp(19px,min(2.3vw,3.6vh),28px);line-height:1.25;text-align:center;text-wrap:balance}
+#say.bad{color:#b3211b}
+#paper.no{animation:no .35s}
+@keyframes no{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}85%{transform:translateX(-3px)}}
+#bIn{grid-column:1/3;font-size:clamp(30px,min(4vw,6.4vh),52px);line-height:1;padding:.42em 0 .36em}
+#tick:not(.ready) #bIn,#tick:not(.ready) #bNew{display:none}
+#bNew{grid-column:1/3;justify-self:center;font-size:19px;text-decoration:underline;text-underline-offset:5px;padding:8px 12px 2px}
+#pad{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.1vh,12px) clamp(6px,.8vw,12px)}
+#pad.n{grid-template-columns:repeat(3,1fr);width:min(100%,420px);justify-self:center}
+#pad button{height:clamp(42px,min(10.6vh,9vw),92px);background:var(--cream);border-radius:9px;box-shadow:0 5px 0 var(--edge);font-size:clamp(25px,min(6vh,5vw),50px);line-height:1;padding-top:.08em}
+#pad button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+#pad button.d{background:#ffe6a3}
+#pad button.w{font-size:clamp(20px,min(3.8vh,3vw),32px);background:#dfeaf8;box-shadow:0 5px 0 #a9bdd8}
+#pad button.ok{background:var(--red);color:var(--cream);box-shadow:0 5px 0 var(--redd)}
+#pad .w2{grid-column:span 5}
+@media (orientation:portrait){
+ #door h1{top:max(9.4vh,68px)}
+ .two{flex-direction:column;align-items:center;gap:clamp(112px,21.5vh,260px)}
+ #door{padding-bottom:6vh}
+ .sign{width:min(72vw,420px);padding:clamp(14px,2.4vh,34px) 10px clamp(12px,2.1vh,28px)}
+ .sign b{font-size:clamp(38px,min(12vw,6.6vh),84px)}
+ .sign span{font-size:clamp(17px,min(4.4vw,2.6vh),28px)}
+ #tick{--c:clamp(36px,min(11.4vw,6.4vh),70px);grid-template-columns:minmax(0,1fr);gap:2.2vh;align-content:end;padding:0 14px 2vh}
+ #pad button{height:clamp(40px,6.6vh,84px);font-size:clamp(24px,4vh,46px)}
+ #pad button.w{font-size:clamp(19px,2.7vh,30px)}
+ #tick.ready #pad{height:14vh}
+}
+@media (max-height:470px){
+ #tick{padding-bottom:3vh;align-items:center}#paper{gap:6px 12px;padding:14px 18px 12px}#bNew{display:none}.lnk{font-size:16px;padding:9px 12px 7px}
+ #door h1{font-size:26px;top:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body data-v="door">
 <canvas id="sky" aria-hidden="true"></canvas>
-<div id="watch"></div>
 
-<!-- 비행선: 게임 이름 → 남은 시간 → 우리 반 합계 -->
-<div id="ship"><div id="shipArt" aria-hidden="true"></div><div id="shipTx"></div></div>
+<main class="v" id="door">
+ <a class="lnk" href="../">게임 고르기</a>
+ <h1>영어 게임 반 대결</h1>
+ <div class="two">
+  <button class="sign go" id="dS" type="button"><b>학생</b><span>코드 넣고 들어가기</span></button>
+  <a class="sign cloth" id="dT" href="tv.html"><b>선생님</b><span>TV에 띄우기</span></a>
+ </div>
+</main>
 
-<!-- 반 열기 -->
-<section class="scr" id="login">
- <div id="classes"></div>
- <form class="cloth" id="fOpen" autocomplete="off">
-  <label for="iCode">반 코드</label>
-  <input id="iCode" name="live-code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false">
-  <div id="codes"></div>
-  <label for="iPin">PIN</label>
-  <input id="iPin" name="live-pin" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
-  <button class="go" id="bOpen" type="submit"><span>열기</span></button>
-  <p id="lgMsg" role="alert"></p>
+<main class="v" id="tick">
+ <a class="lnk" href="../">게임 고르기</a>
+ <form class="cloth" id="paper" autocomplete="off" novalidate>
+  <span class="lb" id="lbC">코드</span><button class="cells" id="fC" type="button" aria-labelledby="lbC fC"><i></i><i></i><i></i><i></i><i></i></button>
+  <span class="lb" id="lbN">번호</span><button class="cells" id="fN" type="button" aria-labelledby="lbN fN"><i></i><i></i></button>
+  <label for="iNick">이름</label><input id="iNick" name="live-nick" maxlength="12" autocomplete="off" spellcheck="false">
+  <p id="say" role="status"></p>
+  <button class="go" id="bIn" type="submit">들어가기</button>
+  <button id="bNew" type="button">처음부터 다시 적기</button>
  </form>
- <p id="clMsg" role="alert"></p>
- <button class="sub" id="bOther" type="button">다른 반 열기</button>
- <a id="aMake" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">반 코드 만들기</a>
-</section>
+ <div id="pad" role="group" aria-label="글자판"></div>
+</main>
 
-<!-- 고르기 -->
-<section class="scr" id="pick">
- <header><h1 id="pkName"></h1><button class="sub" id="bOut" type="button">다른 반</button><button class="sub" id="bToLobby" type="button">대기실로</button></header>
- <svg id="pkRope" viewBox="0 0 1920 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 6Q960 50 1930 6"/><path d="M-10 6Q960 50 1930 6"/><path d="M-10 6Q960 50 1930 6"/></svg>
- <div id="pkGames"><div id="pkBig" role="group" aria-label="게임"></div><div id="pkMore" role="group" aria-label="다른 게임"></div></div>
- <div class="cloth" id="pkSheet">
-  <div class="seg" id="pkGrade" role="group" aria-label="학년"></div>
-  <div id="pkUnit" role="group" aria-label="단원"></div>
-  <div class="seg" id="pkTime" role="group" aria-label="시간"></div>
- </div>
- <button class="go" id="bMake" type="button">대결 열기</button>
-</section>
-
-<!-- 대기실 -->
-<section class="scr" id="lobby">
- <p id="lbHint"></p>
- <div class="line">
-  <div class="cloth tag" id="lbCodeT"><small>반 코드</small><b id="lbCode"></b></div>
-  <div class="cloth tag" id="lbManyT"><b><span id="lbN">0</span>명</b><small id="lbWait"></small></div>
-  <button class="go" id="bStart" type="button">시작</button>
- </div>
- <button class="sub" id="bBack" type="button">게임 바꾸기</button>
-</section>
-
-<!-- 하는 중 -->
-<section class="scr" id="play">
- <div class="line" id="rank" aria-label="1등부터 5등"><i class="sand"></i></div>
- <div class="cloth" id="tally">함께 맞힌 문제 <b id="tallyN">0</b></div>
-</section>
-<div id="news" role="status"></div>
-
-<!-- 시상 -->
-<section class="scr" id="end">
- <div id="awards"></div>
- <div id="endBtn"><button class="go" id="bAgain" type="button">한 판 더</button><button class="sub" id="bChange" type="button">게임 바꾸기</button></div>
-</section>
-
-<div id="tools">
- <button class="sub" id="bStop" type="button">끝내기</button>
- <button class="ic" id="bSnd" type="button" aria-label="소리 끄기"></button>
- <button class="ic" id="bFull" type="button" aria-label="전체 화면"></button>
-</div>
-<div class="cloth" id="ask" role="alertdialog" aria-labelledby="askTx"><p id="askTx"></p><div><button class="go" id="askY" type="button"></button><button class="sub" id="askN" type="button"></button></div></div>
-<div class="cloth" id="lost" role="status">연결을 다시 잇는 중</div>
-
+<script src="../../dice-trip/classlink-config.js"></script>
 <script src="balloon.js?v=1"></script>
-<script src="host.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i); }, B = window.BALLOON;
+  var LETTERS = 'ACDEFGHJKMNPQRTUVWXY34679'; // 반 코드에 쓰는 글자(헷갈리는 글자는 처음부터 없어요)
+  var V = { code: '', num: '', nick: '' }, meta = {}, at = 'code', view = 'door', turn = 0, burst = 0;
+
+  // 선생님을 따라다니는 일은 live.js 가 해요. 나오면 이 화면으로 돌아와요
+  window.LIVE_GAME = { id: 'wait', quit: function () { show('tick'); }, end: function () { return {}; } };
+
+  function show(v) {
+    view = v; document.body.setAttribute('data-v', v);
+    if (v === 'tick') { var p = window.LIVE && LIVE.prof(), c = String(Q.get('c') || '').toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) c = ''; if (p && (!c || c === p.code)) { V = { code: p.code, num: String(p.num), nick: p.nick }; meta = { code: p.code, num: +p.num, name: p.name, grade: p.grade }; go(''); } else { V = { code: c, num: '', nick: '' }; go(c ? 'num' : 'code'); } }
+  }
+  function say(t, bad) { $('say').textContent = t || ''; $('say').className = bad ? 'bad' : ''; }
+  function go(to, text, bad) { at = to; say(text != null ? text : to === 'code' ? '선생님 화면에 있는 코드를 눌러요' : to === 'num' ? '내 번호를 눌러요' : to === 'nick' ? '이름을 적어요' : '', bad); draw(); }
+  function cells(e, s, on) { var k = e.children, i; e.classList.toggle('on', on); for (i = 0; i < k.length; i++) { var t = s[i] || ''; if (k[i].textContent !== t) { k[i].textContent = t; k[i].className = t ? 'pop' : ''; } k[i].classList.toggle('cur', on && i === Math.min(s.length, k.length - 1)); } e.setAttribute('aria-label', s || '비어 있음'); }
+  function draw() {
+    cells($('fC'), V.code, at === 'code'); cells($('fN'), V.num, at === 'num'); var n = $('iNick'); if (n.value !== V.nick && document.activeElement !== n) n.value = V.nick; n.classList.toggle('on', at === 'nick'); n.disabled = at === 'find' || at === 'code' || at === 'num' || !!(meta.fix && V.nick);
+    $('fN').classList.toggle('one', at !== 'num' && V.num.length === 1); $('tick').classList.toggle('ready', at === '' || at === 'nick' || at === 'find'); $('bIn').disabled = at === 'find' || !(V.code.length === 5 && V.num); pad();
+  }
+  var padKind = null;
+  function pad() {
+    var k = at === 'code' ? 'c' : at === 'num' ? 'n' : ''; if (k === padKind) return; padKind = k; var p = $('pad'); p.textContent = ''; p.className = k;
+    function key(t, c, v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (c) b.className = c; b.addEventListener('pointerdown', function (e) { e.preventDefault(); press(v || t); }); b.addEventListener('click', function (e) { if (e.detail === 0) press(v || t); }); p.appendChild(b); }
+    if (k === 'c') { LETTERS.split('').forEach(function (c) { key(c, /\d/.test(c) ? 'd' : ''); }); key('지우기', 'w w2', '<'); }
+    if (k === 'n') { '123456789'.split('').forEach(function (c) { key(c); }); key('지우기', 'w', '<'); key('0'); key('다음', 'w ok', '>'); }
+  }
+  function press(c) {
+    if (at === 'code') {
+      if (c === '<') V.code = V.code.slice(0, -1); else if (c !== '>' && V.code.length < 5) V.code += c; else if (V.code.length < 5) return;
+      if (V.code.length === 5 && c !== '<') { V.num && !V.nick ? find() : go(V.num ? '' : 'num'); } else draw();
+    } else if (at === 'num') {
+      if (c === '<') { if (!V.num) return go('code'); V.num = V.num.slice(0, -1); return draw(); }
+      if (c === '>') return V.num ? find() : go('num');
+      if (!/\d/.test(c) || (c === '0' && !V.num) || V.num.length > 1) return; V.num += c; burst = 1; draw(); if (V.num.length === 2) find();
+    }
+  }
+  // 반 명단에 이름이 있으면 가져오고, 없거나 서버가 늦으면 직접 적어요
+  function ask() {
+    var ep = (window.CLASSLINK_CONFIG || {}).endpoint, ctl = null, to = null; if (!ep) return Promise.resolve({}); try { ctl = new AbortController(); to = setTimeout(function () { ctl.abort(); }, 7000); } catch (e) {}
+    return fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'rosterGet', code: V.code, num: +V.num }), redirect: 'follow', signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); return j || {}; }, function () { clearTimeout(to); return {}; });
+  }
+  function find() {
+    if (V.code.length < 5) return go('code'); if (!V.num) return go('num'); var my = ++turn; V.nick = ''; meta = {}; go('find', '이름을 찾고 있어요');
+    ask().then(function (r) {
+      if (my !== turn || at !== 'find') return; if (r.ok) meta = { code: V.code, num: +V.num, name: r.name || '', grade: +r.grade || 0, fix: !!r.nick };
+      if (r.ok && r.nick) { V.nick = r.nick; return go('', V.num + '번 ' + r.nick + ', 맞아요?'); }
+      if ((r.error === 'noclass' && V.code !== 'ZZZZ9') || r.error === 'closed') { V.code = ''; shake(); return go('code', r.error === 'closed' ? '지금은 들어갈 수 없는 반이에요' : '이 코드는 없어요. 선생님 화면을 다시 봐요', true); }
+      go('nick', r.has ? '명단에 없는 번호예요. 맞으면 이름을 적어요' : null); try { $('iNick').focus(); } catch (e) {}
+    });
+  }
+  function shake() { var p = $('paper'); p.classList.remove('no'); void p.offsetWidth; p.classList.add('no'); }
+  $('fC').onclick = function () { turn++; V.code = ''; V.nick = ''; go('code'); };
+  $('fN').onclick = function () { turn++; if (V.code.length < 5) return go('code'); V.num = ''; V.nick = ''; go('num'); };
+  $('bNew').onclick = function () { turn++; V = { code: '', num: '', nick: '' }; meta = {}; go('code'); };
+  $('iNick').oninput = function () { V.nick = this.value; };
+  $('iNick').onfocus = function () { if (at === '') at = 'nick'; };
+  $('paper').onsubmit = function (e) {
+    e.preventDefault(); V.nick = V.nick.replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (V.code.length < 5) { shake(); return go('code'); } if (!V.num) { shake(); return go('num'); } if (!V.nick) { shake(); go('nick'); $('iNick').focus(); return; }
+    var same = meta.code === V.code && meta.num === +V.num, p = { code: V.code, num: +V.num, nick: V.nick, name: same && meta.name || '', grade: same && +meta.grade || 0, src: 'own' };
+    try { localStorage.setItem('classlink_profile', JSON.stringify(p)); localStorage.removeItem('classlink_free'); } catch (x) {}
+    if (document.activeElement) document.activeElement.blur(); if (!window.LIVE) return say('연결하지 못했어요. 화면을 새로고침해 주세요', true); say(''); at = ''; LIVE.enter(p);
+  };
+  document.addEventListener('keydown', function (e) { // 자판이 있는 컴퓨터: 한글 상태여도 눌린 자리로 읽어요
+    if (view !== 'tick' || e.ctrlKey || e.metaKey || e.altKey || e.target === $('iNick') || (window.LIVE && LIVE.mode !== 'off')) return; var m = /^(?:Key([A-Z])|(?:Digit|Numpad)(\d))$/.exec(e.code || ''), c = m ? m[1] || m[2] : e.key === 'Backspace' ? '<' : e.key === 'Enter' ? '>' : ''; if (!c || (at !== 'code' && at !== 'num')) return; if (c === '>' && e.target && e.target.tagName === 'BUTTON' && at === 'code') return; e.preventDefault(); press(c);
+  });
+  $('dS').onclick = function () { var s = $('dS'); s.classList.add('up'); burst = 1; try { history.pushState({ v: 'tick' }, ''); } catch (e) {} setTimeout(function () { show('tick'); s.classList.remove('up'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 420); };
+  window.addEventListener('popstate', function () { if (view === 'tick' && !Q.has('s')) show('door'); });
+
+  // ------------------------------------------------------------ 하늘과 들판, 매달린 열기구
+  var c = $('sky'), x = c.getContext('2d'), last = 0, calm = false; try { calm = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) {}
+  var PLAIN = { a: '#fff8ea', b: '#efe0c2', c: '#d8c39b', p: 0, id: 1 }, far = [[.13, .2, 15, 7], [.87, .15, 12, 11], [.72, .3, 9, 18], [.05, .43, 8, 24]];
+  function hill(W, H, y, a, col, ph) { x.beginPath(); x.moveTo(0, H); for (var i = 0; i <= 24; i++) x.lineTo(W * i / 24, y + Math.sin(i / 24 * Math.PI * 2 * a + ph) * H * .03); x.lineTo(W, H); x.closePath(); x.fillStyle = col; x.fill(); }
+  function cloud(cx, cy, r) { x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); [[-1.1, .1, .55], [-.45, -.25, .75], [.35, -.12, .85], [1.1, .16, .5]].forEach(function (p) { x.moveTo(cx + p[0] * r + p[2] * r, cy + p[1] * r); x.arc(cx + p[0] * r, cy + p[1] * r, p[2] * r, 0, 7); }); x.fill(); }
+  function hang(el, st, t, k, name) { // 천을 매단 열기구
+    var b = el.getBoundingClientRect(), up = el.classList.contains('up'), bob = calm || up ? 0 : Math.sin(t * 1.15 + k * 2.2) * 5, r = Math.min(118, b.width * .27, view === 'tick' ? (b.top - 4) / 3.05 : k && innerHeight > innerWidth ? 999 : (b.top - $('door').querySelector('h1').getBoundingClientRect().bottom - 8) / 3.72); if (view === 'door' && innerHeight > innerWidth) r = Math.min(r, innerHeight * .056);
+    if (!up) el.style.transform = view === 'door' && !calm ? 'translateY(' + bob.toFixed(1) + 'px)' : ''; if (r < 15) return;
+    var cx = b.left + b.width / 2, top = b.top + 3, cy = top - r * 2.62; x.strokeStyle = '#8f6432'; x.lineWidth = Math.max(2, r * .045); x.beginPath(); x.moveTo(cx - r * .2, cy + r * 2.2); x.lineTo(b.left + b.width * .14, top); x.moveTo(cx + r * .2, cy + r * 2.2); x.lineTo(b.right - b.width * .14, top); x.stroke();
+    B.draw(x, cx, cy, r, st, { t: calm ? 0 : t, sway: 0, flame: up || burst > 0 ? 1 : .35, name: name });
+  }
+  function frame(ts) {
+    requestAnimationFrame(frame); if (ts - last < 30 || document.hidden || (window.LIVE && LIVE.mode !== 'off')) return; var dt = Math.min(.06, (ts - last) / 1000), t = ts / 1000; last = ts; burst = Math.max(0, burst - dt * 1.4);
+    var d = Math.min(1.5, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
+    cloud((W * .2 + t * 6) % (W + 240) - 120, H * .2, 34); cloud((W * .78 + t * 4) % (W + 240) - 120, H * .33, 26);
+    far.forEach(function (f, i) { B.draw(x, W * f[0] + (calm ? 0 : Math.sin(t * .2 + i) * 14), H * f[1] + (calm ? 0 : Math.sin(t * .5 + i * 2) * 5), f[2], B.style(f[3]), { t: calm ? 0 : t, sway: 0 }); });
+    hill(W, H, H * .68, 1, '#a9e09a', .4); hill(W, H, H * .78, 1.5, '#7fcb76', 2); hill(W, H, H * .9, 1, '#4ea85a', 4);
+    if (view === 'door') { hang($('dS'), B.style(3), t, 0); hang($('dT'), B.style(5), t, 1); } else hang($('paper'), +V.num && W <= H ? B.style(+V.num) : PLAIN, t, 0); // 가로 화면에서는 내 열기구가 옆에 따로 떠요
+    if (view === 'tick' && (at === '' || at === 'nick' || at === 'find') && W > H && +V.num) { var p = $('pad').getBoundingClientRect(), R = Math.min(p.width * .26, H * .19); B.draw(x, p.left + p.width / 2, H * .9 - R * 2.7 + (calm ? 0 : Math.sin(t * 1.2) * 6), R, B.style(+V.num), { t: calm ? 0 : t, name: V.nick || V.num + '번', flame: burst > 0 ? 1 : .5, fs: Math.max(20, R * .34) }); }
+  }
+  addEventListener('load', function () { requestAnimationFrame(frame); });
+  document.addEventListener('DOMContentLoaded', function () { if (Q.has('s') || Q.has('c')) show('tick'); });
+})();
+</script>
+<script src="live.js?v=2" defer></script>
 </body></html>
