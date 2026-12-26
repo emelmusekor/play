@@ -77,7 +77,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 <div class="rows" id="rows"></div>
 <div class="alw" id="alw"><h2>언제나</h2><a class="always" id="always"></a></div>
 <div class="aix" id="aix"><h2>AI 체험</h2><div class="grid" id="aig"></div></div>
-<div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a></span><span id="adult"></span></div>
+<div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a> · <a href="live/">선생님: 반 대결 열기</a></span><span id="adult"></span></div>
 </div>
 <script>
 const Q=new URLSearchParams(location.search),LS=window.localStorage;
@@ -134,4 +134,6 @@ function render(){
  if(ad){$('adult').innerHTML='<a class="ad"><img alt="" width="960" height="540" loading="lazy"><span></span></a>';const l=$('adult').firstChild;l.href=ad.url;l.querySelector('img').src=ad.img;l.querySelector('span').textContent='선생님·어른용 · '+ad.title}
 }
 fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';const pl=games.filter(g=>g.week&&!g.adult&&!g.ai).sort((a,b)=>a.day-b.day),mx=Math.max(0,...pl.map(g=>g.week));now=weekNow(pl,mx);render()}).catch(()=>{$('err').style.display='block';['alw','aix'].forEach(i=>$(i).style.display='none')});
-</script></body></html>
+window.LIVE_GAME={id:'hub',quit(){},end(){return{}}}; // 반 대결이 열리면 그 게임으로 가는 초대가 떠요
+</script>
+<script src="live/live.js?v=1" defer></script></body></html>
