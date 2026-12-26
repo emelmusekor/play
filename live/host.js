@@ -6,7 +6,7 @@
 'use strict';
 
 // ─────────────────────────────────────────── 1. 정해 둔 것
-const READY = ['dt', 'td', 'wd']; // 대결이 되는 게임. 게임에 대결판을 붙이면 여기에 두 글자를 더해요
+const READY = ['dt', 'td', 'wd', 'ss']; // 대결이 되는 게임. 게임에 대결판을 붙이면 여기에 두 글자를 더해요
 const REPO = { 'word-catch': 'wc', 'word-run': 'rn', 'card-battle': 'cb', 'spell-maze': 'sm', 'sentence-train': 'st', 'word-quest': 'wq', 'talk-diner': 'td', 'dice-trip': 'dt', 'word-fishing': 'fs', 'word-defense': 'wd', 'word-blocks': 'wb', 'spell-shooter': 'ss', 'sentence-breakout': 'sb', 'word-pinball': 'wp' };
 const TITLE = { wc: '워드 캐치!', rn: '낱말 달리기', cb: '짝꿍 카드 배틀', sm: '스펠링 미로', st: '문장 기차', wq: '워드 퀘스트', td: '톡톡 영어 식당', dt: '주사위 영어 여행', fs: '영어 낚시터', wd: '워드 디펜스', wb: '단어 블록', ss: '스펠링 슈터', sb: '문장 벽돌깨기', wp: '핀볼 퀴즈' };
 const UNIT = { // dice-trip/content.js 의 단원 제목
@@ -14,7 +14,7 @@ const UNIT = { // dice-trip/content.js 의 단원 제목
   6: ["I'm in the Sixth Grade", 'What Would You Like to Have?', 'I Have a Runny Nose', 'When Is the Field Trip?', 'How About Turning Off the Water?', 'Do You Know Anything About Yakgwa?', 'How Often Do You Exercise?', 'Why Are You Happy?', "I'm Going to Walk the Dog", "I'm Taller Than You", 'How Can I Get to the Library?', 'What Do You Think?']
 };
 const PACE = { dt: 15, td: 10 }; // 한 학생이 한 문제를 맞히는 데 걸리는 초쯤. 땅이 멀어지는 빠르기에만 써요
-const MEET = { guest: '손님 한 명', foe: '적 한 마리' }; // 게임마다 있는 만남(LIVE.hit 의 종류)을 소식 한 줄에 쓸 말. 여기 없는 종류는 별만 날아가요
+const MEET = { guest: '손님 한 명', foe: '적 한 마리', meteor: '별똥별' }; // 게임마다 있는 만남(LIVE.hit 의 종류)을 소식 한 줄에 쓸 말. 여기 없는 종류는 별만 날아가요
 const AUTO = { first: 40, late: 20, next: 15, show: 10 }; // 자동일 때 초: 첫 대기실, 새 친구가 오면 적어도, 다음 판 대기실, 시상 뒤에 다음 게임을 알리는 동안
 const WSURL = window.__LIVE_WS || 'wss://english-live-5pf.pages.dev/ws';
 const Q = new URLSearchParams(location.search), DEMO = Q.has('demo'), MUTE = Q.has('mute');
