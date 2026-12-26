@@ -2,12 +2,19 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>게임 고르기</title>
+<meta name="description" content="이번 주 영어 게임을 골라 바로 시작하는 4·6학년 학생용 화면">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수업 게임 고르기">
+<meta property="og:description" content="이번 주 영어 게임을 골라 바로 시작해요">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/play.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/play/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8411c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{--ink:#26324d;--bg:#fff7e6;--p:#ff6b4a;--b:#3b82f6;--sh:#e6d5b0}
-body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg) radial-gradient(circle at 8% 0,#ffe3a8 0,transparent 35%),radial-gradient(circle at 95% 8%,#c9e4ff 0,transparent 30%);min-height:100vh;padding:14px 16px 28px;overflow-x:hidden;position:relative}
+:root{--ink:#26324d;--bg:#fff7e6;--p:#d8411c;--b:#2563c9;--sh:#e6d5b0}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0,#ffe3a8 0,transparent 35%),radial-gradient(circle at 95% 8%,#c9e4ff 0,transparent 30%) var(--bg);min-height:100vh;padding:14px 16px 28px;overflow-x:hidden;position:relative}
 body:before,body:after{content:"";position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:.5;animation:fl 9s ease-in-out infinite}
 body:before{width:150px;height:150px;left:-40px;bottom:12%;background:#ffd6c9}
 body:after{width:110px;height:110px;right:-30px;bottom:28%;background:#cfe7ff;animation-delay:-4s}
@@ -18,24 +25,24 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 .bar{display:flex;gap:8px}
 .bar button{font:inherit;font-weight:700;font-size:19px;min-height:52px;min-width:92px;padding:0 22px;border:3px solid #fff;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--sh);cursor:pointer;touch-action:manipulation}
 .bar button:active{transform:translateY(3px);box-shadow:none}
-.bar button.on{background:var(--p);color:#fff;box-shadow:0 4px 0 #c9472a}
+.bar button.on{background:var(--p);color:#fff;box-shadow:0 4px 0 #a02c0f}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .card{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:28px;padding:12px 12px 16px;box-shadow:0 7px 0 var(--sh);animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.97);opacity:.4}}
 .pic{position:relative;display:block;border-radius:20px;overflow:hidden;background:#dde8f5;aspect-ratio:16/9}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .pic:hover img{transform:scale(1.04)}
-.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd9a8,#bcdcff);color:#fff;font-family:Jua;font-size:32px;text-align:center;padding:6px}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd9a8,#bcdcff);color:var(--ink);font-family:Jua;font-size:32px;text-align:center;padding:6px}
 .card h2{font-family:Jua;font-weight:400;font-size:clamp(28px,3.6vw,38px);line-height:1.1;padding:0 6px}
 .card .ln{font-size:18px;font-weight:700;color:#55627f;padding:0 6px;min-height:2.6em}
-.go{display:flex;align-items:center;justify-content:center;min-height:64px;margin:2px 4px 0;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:32px;text-decoration:none;box-shadow:0 6px 0 #c9472a;touch-action:manipulation}
+.go{display:flex;align-items:center;justify-content:center;min-height:64px;margin:2px 4px 0;border-radius:999px;background:var(--p);color:#fff;font-family:Jua;font-size:32px;text-decoration:none;box-shadow:0 6px 0 #a02c0f;touch-action:manipulation}
 .go:active{transform:translateY(5px);box-shadow:none}
 .frh{font-family:Jua;font-weight:400;font-size:28px;color:var(--p);margin:24px 0 10px}
 .rows{display:grid;gap:10px;margin:20px 0}
 .row{display:grid;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:8px 10px;border-radius:22px;border:3px solid transparent}
 .row.now{background:#fff;border-color:var(--b);box-shadow:0 5px 0 #2358b0}
 .row .wk{font-family:Jua;font-size:26px;color:var(--b);text-align:center;position:relative}
-.row.past .wk:after{content:"\2714";display:block;margin:2px auto 0;width:28px;height:28px;border-radius:50%;background:#37c871;color:#fff;font-size:17px;line-height:28px;font-family:sans-serif}
+.row.past .wk:after{content:"\2714";display:block;margin:2px auto 0;width:28px;height:28px;border-radius:50%;background:#1b8547;color:#fff;font-size:17px;line-height:28px;font-family:sans-serif}
 .row.now .wk{color:var(--p)}
 .tile{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:6px 12px 6px 6px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--sh);touch-action:manipulation}
 .row.now .tile{background:#fff7e6}
@@ -46,26 +53,30 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 .tile b{font-family:Jua;font-weight:400;font-size:21px;line-height:1.2;min-width:0}
 .tile.soon{opacity:.6;pointer-events:none}
 .alw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.alw h3{font-family:Jua;font-weight:400;font-size:24px}
+.alw h2{font-family:Jua;font-weight:400;font-size:24px}
 .always{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px 20px 10px 10px;min-height:88px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 var(--sh);flex:1;max-width:520px;touch-action:manipulation}
 .always:active{transform:translateY(4px);box-shadow:none}
-.always img{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
+.always img{width:136px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex:none}
 .always b{font-family:Jua;font-weight:400;font-size:26px}
-.aix{margin-top:22px}.aix h3{font-family:Jua;font-weight:400;font-size:24px;margin-bottom:10px}.aix .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.aix .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aix .grid{grid-template-columns:1fr}}
-.adult{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#8a7a55}
-.adult a{color:#8a7a55}
-.adult .ad{display:inline-flex;align-items:center;gap:8px;text-decoration:none;opacity:.75}
-.adult .ad img{width:44px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.aix{margin-top:22px}.aix h2{font-family:Jua;font-weight:400;font-size:24px;margin-bottom:10px}.aix .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.aix .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aix .grid{grid-template-columns:1fr}}
+.adult{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:#6b5d3c}
+.adult a{color:#6b5d3c;display:inline-flex;align-items:center;min-height:44px}
+.adult .ad{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.adult .ad img{width:44px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+#err{display:none;background:#fff;border-radius:22px;padding:24px;text-align:center;font-size:20px;font-weight:700;box-shadow:0 5px 0 var(--sh)}
+#err button{display:block;margin:14px auto 0;font:inherit;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--p);color:#fff;cursor:pointer}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
 @media(max-width:700px){.cards{grid-template-columns:1fr;gap:14px}.card .ln{min-height:0}}
 @media(max-width:560px){.bar{width:100%}.bar button{flex:1}.always{max-width:none}.row{grid-template-columns:1fr;gap:8px}.row .wk{text-align:left;display:flex;align-items:center;gap:8px}.row.past .wk:after{margin:0}.tile b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
 <div class="top"><h1 id="ttl">이번 주 게임</h1><div class="bar" id="g"></div></div>
+<div id="err" role="alert">게임 목록을 불러오지 못했어요.<button type="button" onclick="location.reload()">다시 열기</button></div>
 <div class="cards" id="cards"></div>
-<div id="frw" style="display:none"><h3 class="frh">새 게임</h3><div class="cards" id="fresh"></div></div>
+<div id="frw" style="display:none"><h2 class="frh">새 게임</h2><div class="cards" id="fresh"></div></div>
 <div class="rows" id="rows"></div>
-<div class="alw"><h3>언제나</h3><a class="always" id="always"></a></div>
-<div class="aix" id="aix"><h3>AI 체험</h3><div class="grid" id="aig"></div></div>
+<div class="alw" id="alw"><h2>언제나</h2><a class="always" id="always"></a></div>
+<div class="aix" id="aix"><h2>AI 체험</h2><div class="grid" id="aig"></div></div>
 <div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a></span><span id="adult"></span></div>
 </div>
 <script>
@@ -88,7 +99,7 @@ function weekNow(list,maxWeek){
  return pickWeek(maxWeek,start,todayStr());
 }
 const link=u=>/^https?:/.test(u)?u+(u.includes('?')?'&':'?')+'g='+grade:u;
-function pic(box,g,cls){const m=document.createElement('img');m.alt='';m.src=g.img;m.onerror=()=>{m.remove();box.insertAdjacentHTML('afterbegin','<span class="ph">'+(cls?g.short||g.title:g.title)+'</span>')};box.prepend(m)}
+function pic(box,g,cls,top){const m=document.createElement('img');m.alt='';m.width=960;m.height=540;m.decoding='async';if(!top)m.loading='lazy';m.src=g.img;m.onerror=()=>{m.remove();box.insertAdjacentHTML('afterbegin','<span class="ph">'+(cls?g.short||g.title:g.title)+'</span>')};box.prepend(m)}
 function render(){
  const all=games.filter(g=>g.week&&!g.adult&&!g.ai),weeks=[...new Set(all.map(g=>g.week))].sort((a,b)=>a-b);
  if(!all.length)return;
@@ -97,9 +108,9 @@ function render(){
  const mk=(g,box)=>{
   const c=document.createElement('div');c.className='card';
   c.innerHTML='<a class="pic"></a><h2></h2><p class="ln"></p><a class="go">시작!</a>';
-  pic(c.querySelector('.pic'),g);
+  pic(c.querySelector('.pic'),g,0,box===C);
   c.querySelector('h2').textContent=g.title;c.querySelector('.ln').textContent=g.line||'';
-  const u=link(g.url);c.querySelectorAll('.pic,.go').forEach(a=>{a.href=u;a.onclick=()=>set('last',g.id)});box.appendChild(c)};
+  const u=link(g.url);c.querySelectorAll('.pic,.go').forEach(a=>{a.href=u;a.setAttribute('aria-label',g.title+' 시작!');a.onclick=()=>set('last',g.id)});const p0=c.querySelector('.pic');p0.tabIndex=-1;p0.setAttribute('aria-label',g.title+' 그림');box.appendChild(c)};
  all.filter(g=>g.week===now&&!g.soon).forEach(g=>mk(g,C));
  const F=$('fresh');F.innerHTML='';const fr=all.filter(g=>g.fresh&&!g.soon&&g.week!==now);fr.forEach(g=>mk(g,F));$('frw').style.display=fr.length?'block':'none';
  C.style.display=now?'grid':'none';
@@ -114,13 +125,13 @@ function render(){
    r.appendChild(a)});
   R.appendChild(r)});
  $('g').innerHTML='';$('mk').href='https://emelmusekor.github.io/english3d-l1/dashboard.html?g='+grade;
- [4,6].forEach(n=>{const b=document.createElement('button');b.textContent=n+'학년';if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
+ [4,6].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n+'학년';b.setAttribute('aria-pressed',n===grade);if(n===grade)b.className='on';b.onclick=()=>{grade=n;set('grade',n);render()};$('g').appendChild(b)});
  const e=games.find(x=>!x.week&&!x.adult&&x.grades.includes(grade)),a=$('always');
- if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt=""><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
+ if(e){a.style.display='flex';a.href=e.url;a.innerHTML='<img alt="" width="960" height="540" loading="lazy"><b></b>';a.querySelector('img').src=e.img;a.querySelector('b').textContent=e.title;a.onclick=()=>set('last',e.id)}else a.style.display='none';
  const G=$('aig');G.innerHTML='';const ai=games.filter(x=>x.ai);$('aix').style.display=ai.length?'block':'none';
  ai.forEach(g=>{const a=document.createElement('a');a.className='tile';a.href=g.url;a.innerHTML='<span class="im"></span><b></b>';a.querySelector('b').textContent=g.title;pic(a.querySelector('.im'),g,1);a.onclick=()=>set('last',g.id);G.appendChild(a)});
  const ad=games.find(x=>x.adult);
- if(ad){$('adult').innerHTML='<a class="ad"><img alt=""><span></span></a>';const l=$('adult').firstChild;l.href=ad.url;l.querySelector('img').src=ad.img;l.querySelector('span').textContent='선생님·어른용 · '+ad.title}
+ if(ad){$('adult').innerHTML='<a class="ad"><img alt="" width="960" height="540" loading="lazy"><span></span></a>';const l=$('adult').firstChild;l.href=ad.url;l.querySelector('img').src=ad.img;l.querySelector('span').textContent='선생님·어른용 · '+ad.title}
 }
-fetch('games.json').then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';const pl=games.filter(g=>g.week&&!g.adult&&!g.ai).sort((a,b)=>a.day-b.day),mx=Math.max(0,...pl.map(g=>g.week));now=weekNow(pl,mx);render()});
+fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{games=Array.isArray(d)?d:d.games;start=d.startDate||'';const pl=games.filter(g=>g.week&&!g.adult&&!g.ai).sort((a,b)=>a.day-b.day),mx=Math.max(0,...pl.map(g=>g.week));now=weekNow(pl,mx);render()}).catch(()=>{$('err').style.display='block';['alw','aix'].forEach(i=>$(i).style.display='none')});
 </script></body></html>
