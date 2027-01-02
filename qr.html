@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단원 QR 만들기</title>
+<meta name="description" content="학년과 단원, 게임을 고르면 학생이 바로 들어가는 QR과 주소가 나오는 선생님 화면">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단원 QR 만들기">
+<meta property="og:description" content="학년과 단원, 게임을 고르면 학생이 바로 들어가는 QR이 나옵니다">
+<meta property="og:image" content="https://emelmusekor.github.io/shots/play.webp">
+<meta property="og:url" content="https://emelmusekor.github.io/play/qr.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2326324d'/%3E%3Cpath d='M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6zM18 18h3v3h-3zM23 18h3v8h-8v-3h5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#26324d;--sub:#56617c;--bg:#fff7e6;--p:#d8411c;--pd:#a02c0f;--b:#2563c9;--ln:#e6d5b0}
+html,body{height:100%}
+body{font:500 17px/1.45 'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--b);outline-offset:2px}
+.pg{display:grid;grid-template-columns:minmax(330px,42fr) 58fr;min-height:100%}
+/* 왼쪽: 학생이 찍을 종이 */
+.sheet{background:#fff;padding:26px 30px 22px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+#qr{display:block;width:min(100%,46vh,440px);height:auto;aspect-ratio:1;image-rendering:pixelated}
+.sheet h2{font:400 clamp(26px,2.7vw,38px)/1.15 Jua,sans-serif;margin-top:8px}
+.sheet .un{font-size:19px;font-weight:700}
+.sheet .un small{display:block;font-size:16px;font-weight:500;color:var(--sub)}
+.sheet .un em{display:inline-block;font-style:normal;margin-top:6px;padding:2px 12px;border:2px solid var(--ink);border-radius:8px;letter-spacing:.06em}
+.adr{font-size:14px;color:var(--sub);overflow-wrap:anywhere;margin-top:4px;max-width:440px}
+.act{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.act button,.act a{min-height:52px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:18px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+.act .main{background:var(--p);border-color:var(--p);color:#fff}
+.act .main:active{background:var(--pd)}
+/* 오른쪽: 고르기 */
+.pick{padding:22px 28px 30px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd h1{font:400 30px/1.1 Jua,sans-serif;color:var(--p);margin-right:auto}
+.seg{display:flex}
+.seg button{min-height:48px;min-width:88px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:18px}
+.seg button:first-child{border-radius:12px 0 0 12px}.seg button:last-child{border-radius:0 12px 12px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.units{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;border-top:2px solid var(--ink);column-gap:22px}
+.units button{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;text-align:left;min-height:50px;padding:4px 8px 4px 4px;border:0;border-bottom:1px solid var(--ln);background:none}
+.units i{font:400 23px/1 Jua,sans-serif;text-align:center}
+.units b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.units span span{display:block;font-size:14px;color:var(--sub);line-height:1.25}
+.units button[aria-pressed=true]{background:var(--ink);color:#fff;border-bottom-color:var(--ink)}
+.units button[aria-pressed=true] span span{color:#dfe5f3}
+.units button:disabled{opacity:.38;cursor:default}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.games button{display:block;padding:0;border:0;background:none;text-align:left;font-weight:700;font-size:15px;line-height:1.3;border-radius:8px}
+.games img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:5px;background:#dde8f5}
+.games button[aria-pressed=true] img{outline:5px solid var(--p);outline-offset:0}
+.games button[aria-pressed=true]{color:var(--p)}
+.cls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:14px}
+.cls label{font-weight:700}
+.cls input{width:130px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;text-align:center;font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+.cls p{font-size:15px;color:var(--sub);flex:1;min-width:220px}
+.cls a,.ft a{color:var(--b);display:inline-flex;align-items:center;min-height:44px}
+.ft{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+@media(min-width:1200px){.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.games button{font-size:14px}.pick{gap:13px;padding-bottom:16px}}
+@media(max-width:1199px){.act{gap:8px}.act button,.act a{padding:0 15px;font-size:17px}}
+/* TV */
+body.tv{overflow:hidden}
+body.tv .pick,body.tv .act{display:none}
+body.tv .pg{display:block}
+body.tv .sheet{position:fixed;inset:0;height:auto;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:6vw;padding:5vh 6vw;text-align:left;justify-items:start;gap:0 6vw}
+body.tv #qr{grid-row:1/6;width:min(84vh,50vw);align-self:center}
+body.tv .sheet h2{grid-row:2;font-size:min(7.4vw,12vh);margin:0}
+body.tv .sheet .un{grid-row:3;font-size:min(3.2vw,5.4vh);line-height:1.3;margin-top:2vh}
+body.tv .sheet .un small{font-size:min(2.5vw,4.2vh)}
+body.tv .adr{grid-row:4;font-size:min(1.7vw,2.9vh);max-width:none;margin-top:3vh}
+#x{display:none}
+body.tv #x{display:inline-flex;align-items:center;position:fixed;right:20px;bottom:18px;z-index:6;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-weight:700}
+@media(max-width:820px){
+ .pg{grid-template-columns:1fr}
+ .sheet{position:static;height:auto;padding:20px 18px 18px}#qr{width:min(62vw,300px)}
+ .pick{padding:18px 16px 28px}.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.games button{font-size:14px}
+}
+@media(max-width:560px){.units{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.hd h1{width:100%}.seg{width:100%}.seg button{flex:1}
+ body.tv .sheet{display:flex;text-align:center;justify-items:center}body.tv #qr{width:min(84vw,60vh)}}
+</style></head><body>
+<div class="pg">
+<main class="sheet">
+ <canvas id="qr" role="img"></canvas>
+ <h2 id="nm"></h2><p class="un" id="un"></p><p class="adr" id="adr"></p>
+ <div class="act"><button class="main" id="big" type="button">TV에 크게</button><button id="cp" type="button">주소 복사</button><a id="go" target="_blank" rel="noopener">열어 보기</a></div>
+</main>
+<section class="pick">
+ <div class="hd"><h1>단원 QR 만들기</h1><div class="seg" id="gr" role="group" aria-label="학년"></div></div>
+ <div class="units" id="us" role="group" aria-label="단원"></div>
+ <div class="games" id="gs" role="group" aria-label="게임"></div>
+ <div class="cls"><label for="cc">반 코드</label><input id="cc" name="class-code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><p>우리 반 코드를 넣으면 학생은 번호와 이름만 적고, 기록이 선생님 화면에 모입니다. 비워 두면 바로 시작합니다.</p></div>
+ <div class="ft"><a href="https://emelmusekor.github.io/english3d-l1/dashboard.html" id="mk">반 코드 만들기</a><a href="live/tv.html">반 대결 열기</a><a href="./">학생 화면</a></div>
+</section>
+</div>
+<button id="x" type="button">닫기</button>
+<script src="qr.js"></script>
+<script>
+const U={4:[["How Are You?","어떻게 지내니?"],["This Is Kaya","이쪽은 카야야"],["Are You Okay?","너 괜찮니?"],["Is This Your Bag?","이것이 네 가방이니?"],["Where Is My Watch?","내 손목시계는 어디에 있지?"],["Let's Play Soccer","축구하자"],["It's Friday","금요일이야"],["What Time Is It?","몇 시니?"],["What Are You Doing?","무엇을 하고 있니?"],["Do You Want Some Pizza?","피자 좀 먹을래?"],["How Much Is It?","얼마예요?"],["I'm a Pilot","나는 조종사예요"]],
+6:[["I'm in the Sixth Grade","나는 6학년이야"],["What Would You Like to Have?","무엇을 먹고 싶니?"],["I Have a Runny Nose","콧물이 나요"],["When Is the Field Trip?","현장 체험 학습은 언제니?"],["How About Turning Off the Water?","물을 잠그는 게 어때?"],["Do You Know Anything About Yakgwa?","약과에 관해 알고 있니?"],["How Often Do You Exercise?","얼마나 자주 운동하니?"],["Why Are You Happy?","너는 왜 행복하니?"],["I'm Going to Walk the Dog","나는 개를 산책시킬 거야"],["I'm Taller Than You","나는 너보다 키가 더 커"],["How Can I Get to the Library?","도서관에 어떻게 갈 수 있니?"],["What Do You Think?","너는 어떻게 생각하니?"]]};
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),ROOT='https://emelmusekor.github.io/';
+const get=k=>{try{return localStorage.getItem('play_'+k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem('play_'+k,v)}catch(e){}};
+const num=(v,a)=>a.includes(+v)?+v:0;
+const S={g:num(Q.get('g'),[4,6])||num(get('grade'),[4,6])||6,u:Math.min(12,Math.max(1,parseInt(Q.get('u')||get('qr_u'))||1)),id:Q.get('id')||get('qr_id')||'word-catch',c:/^[A-Za-z0-9]{5}$/.test(Q.get('class')||get('qr_c')||'')?(Q.get('class')||get('qr_c')).toUpperCase():''};
+let games=[];
+const list=()=>games.filter(g=>!g.adult&&!g.ai&&!g.soon&&g.grades.includes(S.g)).sort((a,b)=>(a.day||99)-(b.day||99)).concat({id:'all',title:'게임 고르는 화면',short:'게임 고르는 화면',img:'https://emelmusekor.github.io/shots/play.webp'});
+function url(g){
+ const c=S.c?'class='+S.c:'';
+ if(g.id==='all')return ROOT+'play/?g='+S.g;
+ if(/^english3d/.test(g.id))return ROOT+g.id+'/'+(S.u>1?'l'+S.u+'/':'')+(c?'?'+c:'');
+ return ROOT+g.id+'/?g='+S.g+'&u='+S.u+(c?'&'+c:'');
+}
+function seg(box,items,on,fn){ // 단추를 다시 만들어도 글쇠 초점이 그대로 있게
+ const f=box.contains(document.activeElement)?[...box.children].indexOf(document.activeElement):-1;box.innerHTML='';
+ items.forEach(([v,html,off])=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.disabled=!!off;b.setAttribute('aria-pressed',v===on);b.onclick=()=>{fn(v);draw()};box.appendChild(b)});
+ if(f>=0&&box.children[f])box.children[f].focus({preventScroll:true});
+}
+function draw(){
+ const L=list(),g=L.find(x=>x.id===S.id)||L[0];S.id=g.id;const all=g.id==='all',a=url(g);
+ seg($('gr'),[4,6].map(n=>[n,n+'학년']),S.g,v=>{S.g=v});
+ seg($('us'),U[S.g].map((t,i)=>[i+1,'<i>'+(i+1)+'</i><span><b>'+t[0]+'</b><span>'+t[1]+'</span></span>',all]),all?0:S.u,v=>{S.u=v});
+ if($('gs').dataset.g!=S.g){$('gs').dataset.g=S.g;seg($('gs'),L.map(x=>[x.id,'<img alt="" width="960" height="540" src="'+x.img+'">'+(x.short||x.title)]),S.id,v=>{S.id=v})}
+ [...$('gs').children].forEach((b,i)=>b.setAttribute('aria-pressed',L[i].id===S.id));
+ const t=U[S.g][S.u-1];
+ $('nm').textContent=g.title;
+ $('un').innerHTML=all?S.g+'학년':S.g+'학년 '+S.u+'단원<small></small>'+(S.c?'<em>반 코드 '+S.c+'</em>':'');if(!all)$('un').querySelector('small').textContent=t[0];
+ $('adr').textContent=a.replace('https://','');$('go').href=a;$('cp').textContent='주소 복사';
+ $('qr').setAttribute('aria-label',g.title+' QR');
+ QR.draw($('qr'),a,12);
+ $('mk').href=ROOT+'english3d-l1/dashboard.html?g='+S.g;
+ set('qr_u',S.u);set('qr_id',S.id);set('qr_c',S.c);
+ try{history.replaceState(null,'','?g='+S.g+'&u='+S.u+'&id='+S.id+(document.body.classList.contains('tv')?'&tv':''))}catch(e){}
+}
+function tv(on){document.body.classList.toggle('tv',on);
+ try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ (on?$('x'):$('big')).focus({preventScroll:true});draw()}
+$('big').onclick=()=>tv(true);$('x').onclick=()=>tv(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('tv'))tv(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('tv'))tv(false)});
+$('cp').onclick=async()=>{const a=$('go').href;let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}$('cp').textContent=ok?'복사했습니다':'주소를 길게 눌러 복사하세요'};
+$('cc').value=S.c;$('cc').oninput=()=>{const v=$('cc').value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('cc').value=v;S.c=v.length===5?v:'';draw()};
+fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{games=d.games||d;draw();if(Q.has('tv'))tv(true)}).catch(()=>{$('nm').textContent='게임 목록을 불러오지 못했습니다';$('un').textContent='새로 고침을 눌러 주세요'});
+</script></body></html>

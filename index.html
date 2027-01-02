@@ -67,6 +67,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 .aix{margin-top:22px}.aix h2{font-family:Jua;font-weight:400;font-size:24px;margin-bottom:10px}.aix .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.aix .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aix .grid{grid-template-columns:1fr}}
 .adult{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:#6b5d3c}
 .adult a{color:#6b5d3c;display:inline-flex;align-items:center;min-height:44px}
+.adult .tl{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
 .adult .ad{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .adult .ad img{width:44px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 #err{display:none;background:#fff;border-radius:22px;padding:24px;text-align:center;font-size:20px;font-weight:700;box-shadow:0 5px 0 var(--sh)}
@@ -84,7 +85,7 @@ h1{font-family:Jua,sans-serif;font-size:clamp(32px,5vw,48px);color:var(--p);text
 <div class="rows" id="rows"></div>
 <div class="alw" id="alw"><h2>언제나</h2><a class="always" id="always"></a></div>
 <div class="aix" id="aix"><h2>AI 체험</h2><div class="grid" id="aig"></div></div>
-<div class="adult"><span><a href="https://emelmusekor.github.io/">선생님</a> · <a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">선생님: 반 코드 만들기</a> · <a href="live/tv.html">선생님: 반 대결 열기</a></span><span id="adult"></span></div>
+<div class="adult"><span class="tl">선생님 <a href="qr.html">단원 QR 만들기</a><a id="mk" href="https://emelmusekor.github.io/english3d-l1/dashboard.html">반 코드 만들기</a><a href="live/tv.html">반 대결 열기</a><a href="https://emelmusekor.github.io/">전체 프로그램</a></span><span id="adult"></span></div>
 </div>
 <script>
 const Q=new URLSearchParams(location.search),LS=window.localStorage;
